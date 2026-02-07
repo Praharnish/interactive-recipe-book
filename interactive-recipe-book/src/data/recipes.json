@@ -1,0 +1,93 @@
+[
+  {
+    "id": 1,
+    "name": "Spaghetti Bolognese",
+    "ingredients": ["Spaghetti", "Ground beef", "Tomato sauce", "Garlic", "Onion"],
+    "instructions": "Cook pasta. Brown beef with garlic and onion. Add sauce and simmer.",
+    "image": "https://www.slimmingeats.com/blog/wp-content/uploads/2010/04/spaghetti-bolognese-32-1024x1536.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Chicken Stir Fry",
+    "ingredients": ["Chicken breast", "Vegetables", "Soy sauce", "Olive oil"],
+    "instructions": "Cook chicken. Add vegetables. Stir fry with soy sauce.",
+    "image": "https://i2.wp.com/www.downshiftology.com/wp-content/uploads/2021/05/Chicken-Stir-Fry-6-1024x1536.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Pancakes",
+    "ingredients": ["Flour", "Egg", "Milk", "Sugar", "Baking powder"],
+    "instructions": "Mix ingredients. Cook on a hot pan until golden.",
+    "image": "https://i2.wp.com/www.downshiftology.com/wp-content/uploads/2016/10/Paleo-Pumpkin-Pancakes-11.jpg"
+  },
+  {
+    "id": 4,
+    "name": "Veggie Omelette",
+    "ingredients": ["Eggs", "Bell peppers", "Onions", "Salt", "Pepper"],
+    "instructions": "Cook veggies. Add beaten eggs. Fold and serve.",
+    "image": "https://shivanilovesfood.com/wp-content/uploads/2025/02/Masala-Omelette-5.jpg?wsr"
+  },
+  {
+    "id": 5,
+    "name": "Garlic Butter Shrimp",
+    "ingredients": ["Shrimp", "Garlic", "Butter", "Lemon juice"],
+    "instructions": "Sauté garlic in butter. Add shrimp. Cook until pink.",
+    "image": "https://i2.wp.com/www.downshiftology.com/wp-content/uploads/2019/08/Garlic-Butter-Shrimp-5-1-1024x1536.jpg"
+  },
+  {
+    "id": 6,
+    "name": "Beef Tacos",
+    "ingredients": ["Tortillas", "Ground beef", "Cheese", "Lettuce", "Salsa"],
+    "instructions": "Cook beef with seasoning. Fill tortillas with beef and toppings.",
+    "image": "https://i2.wp.com/www.downshiftology.com/wp-content/uploads/2021/02/Barbacoa-Tacos-3.jpg"
+  },
+  {
+    "id": 7,
+    "name": "Margherita Pizza",
+    "ingredients": ["Pizza dough", "Tomato sauce", "Mozzarella", "Basil"],
+    "instructions": "Spread sauce on dough. Add cheese. Bake until golden. Garnish with basil.",
+    "image": "https://ca.ooni.com/cdn/shop/articles/20220211142645-margherita-9920.jpg?v=1737367039&width=2048"
+  },
+  {
+    "id": 8,
+    "name": "Creamy Mushroom Pasta",
+    "ingredients": ["Pasta", "Mushrooms", "Cream", "Garlic", "Parmesan"],
+    "instructions": "Cook pasta. Sauté mushrooms and garlic. Add cream and combine with pasta.",
+    "image": "https://www.simplyquinoa.com/wp-content/uploads/2024/11/creamy-mushroom-pasta-18.jpg"
+  },
+  {
+    "id": 9,
+    "name": "Grilled Chicken Salad",
+    "ingredients": ["Chicken breast", "Lettuce", "Tomatoes", "Cucumber", "Dressing"],
+    "instructions": "Grill chicken. Slice and toss with vegetables and dressing.",
+    "image": "https://www.dinneratthezoo.com/wp-content/uploads/2020/12/grilled-chicken-salad-4.jpg"
+  },
+  {
+    "id": 10,
+    "name": "Vegetable Fried Rice",
+    "ingredients": ["Rice", "Mixed vegetables", "Soy sauce", "Eggs", "Oil"],
+    "instructions": "Cook vegetables. Add rice and soy sauce. Stir in scrambled eggs.",
+    "image": "https://www.dinneratthezoo.com/wp-content/uploads/2016/10/veggie-fried-rice-6.jpg"
+  },
+  {
+    "id": 11,
+    "name": "Chocolate Brownies",
+    "ingredients": ["Cocoa powder", "Flour", "Butter", "Sugar", "Eggs"],
+    "instructions": "Mix ingredients. Bake in oven until set. Cool and slice.",
+    "image": "https://www.recipetineats.com/tachyon/2016/08/Brownies_0.jpg?resize=900%2C1125&zoom=0.72"
+  },
+  {
+    "id": 12,
+    "name": "Avocado Toast",
+    "ingredients": ["Bread", "Avocado", "Salt", "Pepper", "Olive oil"],
+    "instructions": "Toast bread. Mash avocado. Spread and season.",
+    "image": "https://www.spendwithpennies.com/wp-content/uploads/2025/03/1200-Avocado-Toast-2-SpendWithPennies-1-1024x1536.jpg"
+  },
+  {
+    "id": 13,
+    "name": "Tomato Soup",
+    "ingredients": ["Tomatoes", "Onion", "Garlic", "Vegetable stock", "Cream"],
+    "instructions": "Cook vegetables. Blend until smooth. Add cream and simmer.",
+    "image": "https://www.gimmesomeoven.com/wp-content/uploads/2021/09/Roasted-Tomato-Soup-Recipe-8.jpg"
+  }
+]
