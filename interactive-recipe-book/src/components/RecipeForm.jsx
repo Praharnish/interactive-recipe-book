@@ -14,6 +14,104 @@ const RecipeForm = () => {
     const [message, setMessage] = useState("");
     const [status, setStatus] = useState("");
 
+    // to restore the data after refrash.
+    useEffect(() => {
+      const draft = loadFormDraft();
+      if (draft) {
+          setEmail(draft.email || "");
+          setTitle(draft.title || "");
+          setIngredients(draft.ingredients || "");
+          setInstructions(draft.instructions || "");
+          setImage(draft.image || null);
+      }
+    }, []);
+
+    // to store the data to the localstorage along side.
+    useEffect(() => {
+        saveFormDraft({
+            email,
+            title,
+            ingredients,
+            instructions,
+            image,
+        });
+    }, [email, title, ingredients, instructions, image]);
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        // Validate email
+        if (!validator.isEmail(email)) {
+            alert("Please enter a valid email address");
+            return;
+        }
+        setStatus("loading");
+
+        try {
+            const response = await fetch(
+                "https://jsonplaceholder.typicode.com/posts",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        email,
+                        title,
+                        ingredients: ingredients
+                            .split(",")
+                            .map((item) => item.trim()),
+                        instructions,
+                        image,
+                        status,
+                    }),
+                },
+            );
+
+            if (!response.ok) {
+                throw new Error("Failed to submit recipe");
+            }
+
+            const data = await response.json();
+            console.log("Recipe submitted successfully:", data);
+
+            // Success UI feedback
+            setStatus("success");
+            setMessage("✅ Recipe submitted successfully!");
+
+            // to save the recipe to the local storage
+            const newRecipe = {
+                id: Date.now(),
+                email,
+                title,
+                ingredients: ingredients.split(",").map(item => item.trim()),
+                instructions,
+                image,
+            };
+            const storedRecipes =
+                JSON.parse(localStorage.getItem("recipes")) || [];
+            storedRecipes.push(newRecipe);
+            localStorage.setItem("recipes", JSON.stringify(storedRecipes));
+
+            // Clear localStorage draft
+            clearFormDraft();
+
+            // Reset form fields
+            setEmail("");
+            setTitle("");
+            setIngredients("");
+            setInstructions("");
+            setImage(null);
+
+            // Hide success message after 3 seconds
+            setTimeout(() => setMessage(""), 3000);
+        } catch (err) {
+            console.error(err);
+            setStatus("error");
+            setMessage(`❌ Error: ${err.message}`);
+        }
+    };
+
     return (
         <section className="form-section">
             <h2>Add a New Recipe</h2>
