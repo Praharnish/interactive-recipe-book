@@ -1,53 +1,86 @@
 // Author: Harnish Prajapati, Krish Patel
-// Purpose: Load recipes from JSON and display them with search, sort, and pagination
+// Purpose: Load recipes from JSON and display them with search, sort, pagination, and auto-refresh
 
-import { useEffect, useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import RecipeCard from "./RecipeCard";
 import Pagination from "./Pagination";
+import SortDropdown from "./SortDropdown";
 
 const RecipeList = () => {
   const [recipes, setRecipes] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
-  const [sortOrder, setSortOrder] = useState("asc");
+  const [sortOrder, setSortOrder] = useState(""); // no sort selected by default
   const [currentPage, setCurrentPage] = useState(1);
+  const [lastUpdated, setLastUpdated] = useState(null);
   const recipesPerPage = 4;
 
-  const [filteredRecipes, setFilteredRecipes] = useState([]);
+  const isMounted = useRef(true);
 
+  // Load recipes
+  const loadRecipes = async () => {
+    try {
+      const res = await fetch("/src/data/recipes.json");
+      if (!res.ok) throw new Error(`Failed to fetch: ${res.status}`);
+      const data = await res.json();
+      if (!isMounted.current) return;
+
+      // Shuffle data for visible refresh effect
+      const shuffled = [...data].sort(() => Math.random() - 0.5);
+
+      setRecipes(shuffled);
+      setLastUpdated(new Date());
+    } catch (err) {
+      console.error("Error loading recipes:", err);
+    }
+  };
+
+  // Initial load
   useEffect(() => {
-    fetch("/src/data/recipes.json")
-      .then((res) => res.json())
-      .then((data) => setRecipes(data));
+    isMounted.current = true;
+    loadRecipes();
+    return () => {
+      isMounted.current = false;
+    };
+  }, []);
+
+  // Auto-refresh every 3 seconds
+  useEffect(() => {
+    const intervalId = setInterval(loadRecipes, 3000);
+    return () => clearInterval(intervalId);
   }, []);
 
   // Apply search and sort
-  useEffect(() => {
-    let updated = [...recipes];
+  const filteredRecipes = recipes
+    .filter((r) => r.name.toLowerCase().includes(searchQuery.toLowerCase()));
 
-    if (searchQuery) {
-      updated = updated.filter((r) =>
-        r.name.toLowerCase().includes(searchQuery.toLowerCase())
-      );
-    }
+  if (sortOrder === "asc") {
+    filteredRecipes.sort((a, b) => a.name.localeCompare(b.name));
+  } else if (sortOrder === "desc") {
+    filteredRecipes.sort((a, b) => b.name.localeCompare(a.name));
+  }
 
-    updated.sort((a, b) =>
-      sortOrder === "asc" ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name)
-    );
-
-    setFilteredRecipes(updated);
-    setCurrentPage(1); // Reset to first page on search/sort change
-  }, [recipes, searchQuery, sortOrder]);
-
-  // Pagination slicing
-  const indexOfLastRecipe = currentPage * recipesPerPage;
-  const indexOfFirstRecipe = indexOfLastRecipe - recipesPerPage;
-  const currentRecipes = filteredRecipes.slice(indexOfFirstRecipe, indexOfLastRecipe);
-
+  // Pagination
   const totalPages = Math.ceil(filteredRecipes.length / recipesPerPage);
+  const indexOfLast = currentPage * recipesPerPage;
+  const indexOfFirst = indexOfLast - recipesPerPage;
+  const currentRecipes = filteredRecipes.slice(indexOfFirst, indexOfLast);
+
+  // Ensure current page is valid
+  useEffect(() => {
+    if (totalPages === 0) return;
+    if (currentPage > totalPages) setCurrentPage(totalPages);
+  }, [totalPages, currentPage]);
 
   return (
     <div>
-      {/* Search & sort controls */}
+      <h2>Recipes</h2>
+      <p className="text-muted">
+        {lastUpdated
+          ? `Last updated: ${lastUpdated.toLocaleTimeString()}`
+          : `Last updated: (unknown)`}
+      </p>
+
+      {/* Search & sort */}
       <div
         style={{
           display: "flex",
@@ -60,17 +93,17 @@ const RecipeList = () => {
           type="text"
           placeholder="Search recipes..."
           value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
+          onChange={(e) => {
+            setSearchQuery(e.target.value);
+            setCurrentPage(1); // reset page on search
+          }}
           style={{ padding: "8px", flex: "1 1 200px" }}
         />
-        <select
-          value={sortOrder}
-          onChange={(e) => setSortOrder(e.target.value)}
-          style={{ padding: "8px" }}
-        >
-          <option value="asc">Sort A → Z</option>
-          <option value="desc">Sort Z → A</option>
-        </select>
+        <SortDropdown
+          sortOrder={sortOrder}
+          setSortOrder={setSortOrder}
+          setCurrentPage={setCurrentPage}
+        />
       </div>
 
       {/* Recipe cards */}
@@ -91,7 +124,7 @@ const RecipeList = () => {
         )}
       </div>
 
-      {/* Pagination component */}
+      {/* Pagination */}
       {totalPages > 1 && (
         <Pagination
           currentPage={currentPage}
