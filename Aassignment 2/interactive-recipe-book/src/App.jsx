@@ -1,15 +1,12 @@
-// Auther:   Harnish Prajapati, Krish Patel
-// Purpose:  To create the app page and exicuting the 
+// Author: Harnish Prajapati, Krish Patel
+// Purpose: Main App page – only renders components
 
-
-// inserting the recipe list and the form to the application/
 import RecipeList from "./components/RecipeList";
 import RecipeForm from "./components/RecipeForm";
 
 const App = () => {
   return (
-    <div>
-      {/* calling the list and the add recipe form */}
+    <div className="container mt-4">
       <h1>Recipe App</h1>
       <RecipeList />
       <RecipeForm />

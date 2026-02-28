@@ -108,7 +108,7 @@
     "name": "BBQ Chicken Pizza",
     "ingredients": ["Pizza dough", "BBQ sauce", "Chicken breast", "Red onion", "Mozzarella"],
     "instructions": "Spread BBQ sauce over the pizza dough. Top with cooked shredded chicken, sliced red onions, and mozzarella cheese. Bake in a preheated oven at 220°C until the crust is golden and cheese is melted.",
-    "image": "https://www.spendwithpennies.com/wp-content/uploads/2022/07/BBQ-Chicken-Pizza-SpendWithPennies-7.jpg",
+    "image": "https://sallysbakingaddiction.com/wp-content/uploads/2014/03/barbecue-bbq-chicken-pizza.jpg",
     "dateAdded": "2026-02-25"
   },
   {
@@ -116,23 +116,23 @@
     "name": "Classic Caesar Salad",
     "ingredients": ["Romaine lettuce", "Croutons", "Parmesan", "Caesar dressing", "Chicken breast"],
     "instructions": "Wash and chop romaine lettuce. Grill and slice chicken. Toss lettuce with Caesar dressing, top with croutons, Parmesan cheese, and grilled chicken before serving.",
-    "image": "https://www.dinneratthezoo.com/wp-content/uploads/2019/07/chicken-caesar-salad-5.jpg",
+    "image": "https://www.allrecipes.com/thmb/GKJL13Wb8TZ9hpJ9c70v0aNXsyQ=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/229063-Classic-Restaurant-Caesar-Salad-ddmfs-4x3-231-89bafa5e54dd4a8c933cf2a5f9f12a6f.jpg",
     "dateAdded": "2026-02-28"
   },
   {
-    "id": 16,
-    "name": "Lemon Garlic Salmon",
-    "ingredients": ["Salmon fillets", "Garlic", "Lemon juice", "Olive oil", "Parsley"],
-    "instructions": "Season salmon with salt and pepper. Mix olive oil, minced garlic, and lemon juice. Brush over salmon and bake at 200°C for 12-15 minutes. Garnish with chopped parsley before serving.",
-    "image": "https://www.recipetineats.com/tachyon/2018/03/Lemon-Garlic-Salmon_3.jpg",
-    "dateAdded": "2026-03-02"
+  "id": 16,
+  "name": "Lemon Garlic Salmon",
+  "ingredients": ["Salmon fillets", "Garlic", "Lemon juice", "Olive oil", "Parsley"],
+  "instructions": "Season salmon with salt and pepper. Mix olive oil, minced garlic, and lemon juice. Brush over salmon and bake at 200°C for 12-15 minutes. Garnish with chopped parsley before serving.",
+  "image": "https://www.themediterraneandish.com/wp-content/uploads/2024/09/TMD-Baked-Lemon-Garlic-Salmon-Leads-03-Vertical.jpg",
+  "dateAdded": "2026-03-02"
   },
   {
     "id": 17,
     "name": "Vegetable Lasagna",
     "ingredients": ["Lasagna sheets", "Ricotta cheese", "Spinach", "Tomato sauce", "Mozzarella"],
     "instructions": "Layer lasagna sheets with ricotta, sautéed spinach, and tomato sauce. Repeat layers and top with mozzarella cheese. Bake at 180°C for 35-40 minutes until bubbly and golden.",
-    "image": "https://www.simplyrecipes.com/thmb/7LkqKz7R8J8WfS0mXcK7kN2zE3Q=/2000x1333/filters:fill(auto,1)/Simply-Recipes-Vegetable-Lasagna-LEAD-2-4f1c13c36e1444e9a5b9e5e6a2d7e4c4.jpg",
+    "image": "https://cdn.loveandlemons.com/wp-content/uploads/2023/12/vegetarian-lasagna-recipe-743x1024.jpg",
     "dateAdded": "2026-03-05"
   },
   {
@@ -140,7 +140,7 @@
     "name": "Banana Smoothie",
     "ingredients": ["Banana", "Milk", "Honey", "Ice cubes", "Yogurt"],
     "instructions": "Add banana, milk, honey, yogurt, and ice cubes to a blender. Blend until smooth and creamy. Pour into a glass and serve immediately.",
-    "image": "https://www.dinneratthezoo.com/wp-content/uploads/2018/05/banana-smoothie-3.jpg",
+    "image": "https://media.istockphoto.com/id/471188070/photo/banana-smoothie-on-wooden-board-with-fresh-bananas.jpg?s=612x612&w=0&k=20&c=t8jB8WbAUhq_R9KpYUmWHH0GLtZ_hTMgYgexSiBGiQo=",
     "dateAdded": "2026-03-08"
   },
   {
@@ -148,15 +148,14 @@
     "name": "Stuffed Bell Peppers",
     "ingredients": ["Bell peppers", "Ground beef", "Rice", "Tomato sauce", "Cheese"],
     "instructions": "Cook ground beef and mix with cooked rice and tomato sauce. Stuff mixture into hollowed bell peppers. Top with cheese and bake at 190°C for 25-30 minutes until peppers are tender.",
-    "image": "https://www.spendwithpennies.com/wp-content/uploads/2020/01/Stuffed-Bell-Peppers-SpendWithPennies-5.jpg",
-    "dateAdded": "2026-03-12"
+    "image": "https://cdn.loveandlemons.com/wp-content/uploads/2020/08/stuffed-bell-peppers-804x1024.jpg"
   },
   {
     "id": 20,
     "name": "Blueberry Muffins",
     "ingredients": ["Flour", "Blueberries", "Sugar", "Eggs", "Butter", "Baking powder"],
     "instructions": "Mix dry ingredients in one bowl and wet ingredients in another. Combine gently and fold in blueberries. Spoon batter into muffin tins and bake at 180°C for 18-22 minutes until golden.",
-    "image": "https://www.recipetineats.com/tachyon/2019/02/Blueberry-Muffins_0.jpg",
+    "image": "https://static01.nyt.com/images/2023/04/27/dining/03COOKING-JORDANMARSHMUFFIN2/03COOKING-JORDANMARSHMUFFIN2-jumbo-v2.jpg?quality=75&auto=webp",
     "dateAdded": "2026-03-15"
   }
 ]
