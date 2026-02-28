@@ -3,23 +3,25 @@
 
 
 
-import { useEffect, useState } from "react";
-import RecipeCard from "./RecipeCard";
+import React, { useState, useEffect } from 'react';
+import recipesData from '../data/recipes.json';
+import RecipeCard from './RecipeCard';
+import { filterRecipes, sortRecipes, searchRecipes } from '../utils/recipefilter';
 
-const RecipeList = () => {
+const RecipeList = ({ filterCriteria, sortKey, searchQuery }) => {
   const [recipes, setRecipes] = useState([]);
 
   useEffect(() => {
-    fetch("/src/data/recipes.json")
-      .then((res) => res.json())
-      .then((data) => setRecipes(data));
-  }, []);
+    let updated = [...recipesData];
+    if (filterCriteria) updated = filterRecipes(updated, filterCriteria);
+    if (searchQuery) updated = searchRecipes(updated, searchQuery);
+    if (sortKey) updated = sortRecipes(updated, sortKey);
+    setRecipes(updated);
+  }, [filterCriteria, sortKey, searchQuery]);
 
   return (
     <div className="recipe-list">
-      {recipes.map((recipe) => (
-        <RecipeCard key={recipe.id} recipe={recipe} />
-      ))}
+      {recipes.map(r => <RecipeCard key={r.id} recipe={r} />)}
     </div>
   );
 };

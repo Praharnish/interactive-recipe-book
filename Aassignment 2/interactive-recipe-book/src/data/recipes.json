@@ -4,90 +4,159 @@
     "name": "Spaghetti Bolognese",
     "ingredients": ["Spaghetti", "Ground beef", "Tomato sauce", "Garlic", "Onion"],
     "instructions": "Cook pasta. Brown beef with garlic and onion. Add sauce and simmer.",
-    "image": "https://www.slimmingeats.com/blog/wp-content/uploads/2010/04/spaghetti-bolognese-32-1024x1536.jpg"
+    "image": "https://www.slimmingeats.com/blog/wp-content/uploads/2010/04/spaghetti-bolognese-32-1024x1536.jpg",
+    "dateAdded": "2026-01-05"
   },
   {
     "id": 2,
     "name": "Chicken Stir Fry",
     "ingredients": ["Chicken breast", "Vegetables", "Soy sauce", "Olive oil"],
     "instructions": "Cook chicken. Add vegetables. Stir fry with soy sauce.",
-    "image": "https://i2.wp.com/www.downshiftology.com/wp-content/uploads/2021/05/Chicken-Stir-Fry-6-1024x1536.jpg"
+    "image": "https://i2.wp.com/www.downshiftology.com/wp-content/uploads/2021/05/Chicken-Stir-Fry-6-1024x1536.jpg",
+    "dateAdded": "2026-01-08"
   },
   {
     "id": 3,
     "name": "Pancakes",
     "ingredients": ["Flour", "Egg", "Milk", "Sugar", "Baking powder"],
     "instructions": "Mix ingredients. Cook on a hot pan until golden.",
-    "image": "https://i2.wp.com/www.downshiftology.com/wp-content/uploads/2016/10/Paleo-Pumpkin-Pancakes-11.jpg"
+    "image": "https://i2.wp.com/www.downshiftology.com/wp-content/uploads/2016/10/Paleo-Pumpkin-Pancakes-11.jpg",
+    "dateAdded": "2026-01-12"
   },
   {
     "id": 4,
     "name": "Veggie Omelette",
     "ingredients": ["Eggs", "Bell peppers", "Onions", "Salt", "Pepper"],
     "instructions": "Cook veggies. Add beaten eggs. Fold and serve.",
-    "image": "https://shivanilovesfood.com/wp-content/uploads/2025/02/Masala-Omelette-5.jpg?wsr"
+    "image": "https://shivanilovesfood.com/wp-content/uploads/2025/02/Masala-Omelette-5.jpg?wsr",
+    "dateAdded": "2026-01-15"
   },
   {
     "id": 5,
     "name": "Garlic Butter Shrimp",
     "ingredients": ["Shrimp", "Garlic", "Butter", "Lemon juice"],
     "instructions": "Sauté garlic in butter. Add shrimp. Cook until pink.",
-    "image": "https://i2.wp.com/www.downshiftology.com/wp-content/uploads/2019/08/Garlic-Butter-Shrimp-5-1-1024x1536.jpg"
+    "image": "https://i2.wp.com/www.downshiftology.com/wp-content/uploads/2019/08/Garlic-Butter-Shrimp-5-1-1024x1536.jpg",
+    "dateAdded": "2026-01-18"
   },
   {
     "id": 6,
     "name": "Beef Tacos",
     "ingredients": ["Tortillas", "Ground beef", "Cheese", "Lettuce", "Salsa"],
     "instructions": "Cook beef with seasoning. Fill tortillas with beef and toppings.",
-    "image": "https://i2.wp.com/www.downshiftology.com/wp-content/uploads/2021/02/Barbacoa-Tacos-3.jpg"
+    "image": "https://i2.wp.com/www.downshiftology.com/wp-content/uploads/2021/02/Barbacoa-Tacos-3.jpg",
+    "dateAdded": "2026-01-22"
   },
   {
     "id": 7,
     "name": "Margherita Pizza",
     "ingredients": ["Pizza dough", "Tomato sauce", "Mozzarella", "Basil"],
     "instructions": "Spread sauce on dough. Add cheese. Bake until golden. Garnish with basil.",
-    "image": "https://ca.ooni.com/cdn/shop/articles/20220211142645-margherita-9920.jpg?v=1737367039&width=2048"
+    "image": "https://ca.ooni.com/cdn/shop/articles/20220211142645-margherita-9920.jpg?v=1737367039&width=2048",
+    "dateAdded": "2026-01-25"
   },
   {
     "id": 8,
     "name": "Creamy Mushroom Pasta",
     "ingredients": ["Pasta", "Mushrooms", "Cream", "Garlic", "Parmesan"],
     "instructions": "Cook pasta. Sauté mushrooms and garlic. Add cream and combine with pasta.",
-    "image": "https://www.simplyquinoa.com/wp-content/uploads/2024/11/creamy-mushroom-pasta-18.jpg"
+    "image": "https://www.simplyquinoa.com/wp-content/uploads/2024/11/creamy-mushroom-pasta-18.jpg",
+    "dateAdded": "2026-02-01"
   },
   {
     "id": 9,
     "name": "Grilled Chicken Salad",
     "ingredients": ["Chicken breast", "Lettuce", "Tomatoes", "Cucumber", "Dressing"],
     "instructions": "Grill chicken. Slice and toss with vegetables and dressing.",
-    "image": "https://www.dinneratthezoo.com/wp-content/uploads/2020/12/grilled-chicken-salad-4.jpg"
+    "image": "https://www.dinneratthezoo.com/wp-content/uploads/2020/12/grilled-chicken-salad-4.jpg",
+    "dateAdded": "2026-02-05"
   },
   {
     "id": 10,
     "name": "Vegetable Fried Rice",
     "ingredients": ["Rice", "Mixed vegetables", "Soy sauce", "Eggs", "Oil"],
     "instructions": "Cook vegetables. Add rice and soy sauce. Stir in scrambled eggs.",
-    "image": "https://www.dinneratthezoo.com/wp-content/uploads/2016/10/veggie-fried-rice-6.jpg"
+    "image": "https://www.dinneratthezoo.com/wp-content/uploads/2016/10/veggie-fried-rice-6.jpg",
+    "dateAdded": "2026-02-10"
   },
   {
     "id": 11,
     "name": "Chocolate Brownies",
     "ingredients": ["Cocoa powder", "Flour", "Butter", "Sugar", "Eggs"],
     "instructions": "Mix ingredients. Bake in oven until set. Cool and slice.",
-    "image": "https://www.recipetineats.com/tachyon/2016/08/Brownies_0.jpg?resize=900%2C1125&zoom=0.72"
+    "image": "https://www.recipetineats.com/tachyon/2016/08/Brownies_0.jpg?resize=900%2C1125&zoom=0.72",
+    "dateAdded": "2026-02-14"
   },
   {
     "id": 12,
     "name": "Avocado Toast",
     "ingredients": ["Bread", "Avocado", "Salt", "Pepper", "Olive oil"],
     "instructions": "Toast bread. Mash avocado. Spread and season.",
-    "image": "https://www.spendwithpennies.com/wp-content/uploads/2025/03/1200-Avocado-Toast-2-SpendWithPennies-1-1024x1536.jpg"
+    "image": "https://www.spendwithpennies.com/wp-content/uploads/2025/03/1200-Avocado-Toast-2-SpendWithPennies-1-1024x1536.jpg",
+    "dateAdded": "2026-02-18"
   },
   {
     "id": 13,
     "name": "Tomato Soup",
     "ingredients": ["Tomatoes", "Onion", "Garlic", "Vegetable stock", "Cream"],
     "instructions": "Cook vegetables. Blend until smooth. Add cream and simmer.",
-    "image": "https://www.gimmesomeoven.com/wp-content/uploads/2021/09/Roasted-Tomato-Soup-Recipe-8.jpg"
+    "image": "https://www.gimmesomeoven.com/wp-content/uploads/2021/09/Roasted-Tomato-Soup-Recipe-8.jpg",
+    "dateAdded": "2026-02-22"
+  },
+  {
+    "id": 14,
+    "name": "BBQ Chicken Pizza",
+    "ingredients": ["Pizza dough", "BBQ sauce", "Chicken breast", "Red onion", "Mozzarella"],
+    "instructions": "Spread BBQ sauce over the pizza dough. Top with cooked shredded chicken, sliced red onions, and mozzarella cheese. Bake in a preheated oven at 220°C until the crust is golden and cheese is melted.",
+    "image": "https://www.spendwithpennies.com/wp-content/uploads/2022/07/BBQ-Chicken-Pizza-SpendWithPennies-7.jpg",
+    "dateAdded": "2026-02-25"
+  },
+  {
+    "id": 15,
+    "name": "Classic Caesar Salad",
+    "ingredients": ["Romaine lettuce", "Croutons", "Parmesan", "Caesar dressing", "Chicken breast"],
+    "instructions": "Wash and chop romaine lettuce. Grill and slice chicken. Toss lettuce with Caesar dressing, top with croutons, Parmesan cheese, and grilled chicken before serving.",
+    "image": "https://www.dinneratthezoo.com/wp-content/uploads/2019/07/chicken-caesar-salad-5.jpg",
+    "dateAdded": "2026-02-28"
+  },
+  {
+    "id": 16,
+    "name": "Lemon Garlic Salmon",
+    "ingredients": ["Salmon fillets", "Garlic", "Lemon juice", "Olive oil", "Parsley"],
+    "instructions": "Season salmon with salt and pepper. Mix olive oil, minced garlic, and lemon juice. Brush over salmon and bake at 200°C for 12-15 minutes. Garnish with chopped parsley before serving.",
+    "image": "https://www.recipetineats.com/tachyon/2018/03/Lemon-Garlic-Salmon_3.jpg",
+    "dateAdded": "2026-03-02"
+  },
+  {
+    "id": 17,
+    "name": "Vegetable Lasagna",
+    "ingredients": ["Lasagna sheets", "Ricotta cheese", "Spinach", "Tomato sauce", "Mozzarella"],
+    "instructions": "Layer lasagna sheets with ricotta, sautéed spinach, and tomato sauce. Repeat layers and top with mozzarella cheese. Bake at 180°C for 35-40 minutes until bubbly and golden.",
+    "image": "https://www.simplyrecipes.com/thmb/7LkqKz7R8J8WfS0mXcK7kN2zE3Q=/2000x1333/filters:fill(auto,1)/Simply-Recipes-Vegetable-Lasagna-LEAD-2-4f1c13c36e1444e9a5b9e5e6a2d7e4c4.jpg",
+    "dateAdded": "2026-03-05"
+  },
+  {
+    "id": 18,
+    "name": "Banana Smoothie",
+    "ingredients": ["Banana", "Milk", "Honey", "Ice cubes", "Yogurt"],
+    "instructions": "Add banana, milk, honey, yogurt, and ice cubes to a blender. Blend until smooth and creamy. Pour into a glass and serve immediately.",
+    "image": "https://www.dinneratthezoo.com/wp-content/uploads/2018/05/banana-smoothie-3.jpg",
+    "dateAdded": "2026-03-08"
+  },
+  {
+    "id": 19,
+    "name": "Stuffed Bell Peppers",
+    "ingredients": ["Bell peppers", "Ground beef", "Rice", "Tomato sauce", "Cheese"],
+    "instructions": "Cook ground beef and mix with cooked rice and tomato sauce. Stuff mixture into hollowed bell peppers. Top with cheese and bake at 190°C for 25-30 minutes until peppers are tender.",
+    "image": "https://www.spendwithpennies.com/wp-content/uploads/2020/01/Stuffed-Bell-Peppers-SpendWithPennies-5.jpg",
+    "dateAdded": "2026-03-12"
+  },
+  {
+    "id": 20,
+    "name": "Blueberry Muffins",
+    "ingredients": ["Flour", "Blueberries", "Sugar", "Eggs", "Butter", "Baking powder"],
+    "instructions": "Mix dry ingredients in one bowl and wet ingredients in another. Combine gently and fold in blueberries. Spoon batter into muffin tins and bake at 180°C for 18-22 minutes until golden.",
+    "image": "https://www.recipetineats.com/tachyon/2019/02/Blueberry-Muffins_0.jpg",
+    "dateAdded": "2026-03-15"
   }
 ]
