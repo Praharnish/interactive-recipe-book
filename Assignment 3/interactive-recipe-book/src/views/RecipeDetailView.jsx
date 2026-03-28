@@ -1,0 +1,103 @@
+import { Link, useParams, useNavigate, useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { getRecipeById } from "../utils/recipeData";
+
+const RecipeDetailView = () => {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const recipe = getRecipeById(id);
+
+  const [favorites, setFavorites] = useState([]);
+
+  useEffect(() => {
+    const storedFavorites = JSON.parse(localStorage.getItem("favorites")) || [];
+    setFavorites(storedFavorites);
+  }, []);
+
+  if (!recipe) {
+    return (
+      <section>
+        <h2>Recipe Not Found</h2>
+        <p>The recipe you requested does not exist.</p>
+        <button className="btn btn-secondary" onClick={() => navigate("/recipes")}>
+          Back to Recipes
+        </button>
+      </section>
+    );
+  }
+
+  const recipeTitle = recipe.title || recipe.name;
+  const isFavorite = favorites.includes(recipe.id);
+
+  const toggleFavorite = () => {
+    let updated;
+
+    if (isFavorite) {
+      updated = favorites.filter((favId) => favId !== recipe.id);
+    } else {
+      updated = [...favorites, recipe.id];
+    }
+
+    setFavorites(updated);
+    localStorage.setItem("favorites", JSON.stringify(updated));
+  };
+
+  return (
+    <article className="card shadow-sm">
+      <div className="position-relative">
+        {recipe.image && (
+          <img
+            src={recipe.image}
+            alt={recipeTitle}
+            className="card-img-top"
+            style={{ maxHeight: "420px", objectFit: "cover" }}
+          />
+        )}
+
+        <button
+          type="button"
+          className={`btn btn-sm position-absolute top-0 end-0 m-2 ${
+            isFavorite ? "btn-warning" : "btn-outline-light"
+          }`}
+          onClick={toggleFavorite}
+          aria-label="Toggle Favorite"
+        >
+          {isFavorite ? "★" : "☆"}
+        </button>
+      </div>
+
+      <div className="card-body">
+        <h1 className="card-title mb-3">{recipeTitle}</h1>
+        <p>
+          <strong>Date Added:</strong> {recipe.dateAdded || "Not available"}
+        </p>
+
+        <h3 className="mt-4">Ingredients</h3>
+        <ul>
+          {(recipe.ingredients || []).map((item, index) => (
+            <li key={index}>{item}</li>
+          ))}
+        </ul>
+
+        <h3 className="mt-4">Preparation Instructions</h3>
+        <p>{recipe.instructions}</p>
+
+        <div className="mt-4 d-flex gap-2">
+            <button
+            className="btn btn-secondary"
+            onClick={() => navigate(`/recipes${location.search}`)}
+            >
+            Back to Recipes
+            </button>
+
+            <Link to="/" className="btn btn-outline-primary">
+                Home
+            </Link>
+        </div>
+      </div>
+    </article>
+  );
+};
+
+export default RecipeDetailView;
