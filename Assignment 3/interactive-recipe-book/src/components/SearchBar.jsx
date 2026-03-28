@@ -1,14 +1,18 @@
-import React from 'react';
-
-const SearchBar = ({ searchQuery, setSearchQuery }) => {
+const SearchBar = ({ value, onChange }) => {
   return (
-    <input
-      type="text"
-      className="form-control mb-2"
-      placeholder="Search recipes..."
-      value={searchQuery}
-      onChange={(e) => setSearchQuery(e.target.value)}
-    />
+    <div className="flex-grow-1">
+      <label htmlFor="recipe-search" className="form-label">
+        Search Recipes
+      </label>
+      <input
+        id="recipe-search"
+        type="text"
+        className="form-control"
+        placeholder="Search by title or ingredient"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+      />
+    </div>
   );
 };
 

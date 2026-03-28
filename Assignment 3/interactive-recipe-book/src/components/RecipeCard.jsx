@@ -1,24 +1,64 @@
-// Auther:   Harnish Prajapati, Krish Patel
-// Purpose:  To create the recipe card as well as the toggled favourite button.
+// Author: Harnish Prajapati, Krish Patel
+// Purpose: Displays recipe card with favorite toggle and navigation to detail page
 
-
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 
 const RecipeCard = ({ recipe }) => {
-  const { name, ingredients, instructions, image } = recipe;
-  const [isFavorite, setIsFavorite] = useState(recipe.isFavorite || false); // can persist initial state
+  const navigate = useNavigate();
+  const location = useLocation();
 
-  // will toggel the recipe as favourite.
-  const toggleFavorite = () => {
-    setIsFavorite(!isFavorite);
+
+  const { id, title, name, instructions, image } = recipe;
+  const recipeTitle = title || name;
+
+  const [favorites, setFavorites] = useState([]);
+
+  useEffect(() => {
+    const stored = JSON.parse(localStorage.getItem("favorites")) || [];
+    setFavorites(stored);
+  }, []);
+
+  const isFavorite = favorites.includes(id);
+
+  // ⭐ Toggle favorite WITHOUT navigating
+  const toggleFavorite = (e) => {
+    e.stopPropagation(); // VERY IMPORTANT
+
+    let updated;
+
+    if (isFavorite) {
+      updated = favorites.filter((favId) => favId !== id);
+    } else {
+      updated = [...favorites, id];
+    }
+
+    setFavorites(updated);
+    localStorage.setItem("favorites", JSON.stringify(updated));
+  };
+
+  // 👉 Navigate when card is clicked
+  const handleCardClick = () => {
+    navigate(`/recipes/${id}${location.search}`);
   };
 
   return (
-    <div className="recipe-card">
+    <div
+      className="recipe-card"
+      onClick={handleCardClick}
+      role="button"
+      tabIndex={0}
+      aria-label={`View details for ${recipeTitle}`}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          handleCardClick();
+        }
+      }}
+    >
       <div className="image-wrapper">
-        <img src={image} alt={name} />
+        {image && <img src={image} alt={recipeTitle} />}
 
-        {/* favourite button eith filled star for favourite one */}
+        {/* ⭐ Favorite Button */}
         <button
           className={`favorite-btn ${isFavorite ? "active" : ""}`}
           onClick={toggleFavorite}
@@ -27,15 +67,26 @@ const RecipeCard = ({ recipe }) => {
         </button>
       </div>
 
-      <h3>{name}</h3>
+      <h3>{recipeTitle}</h3>
 
-      <ul>
-        {ingredients.map((item, i) => (
-          <li key={i}>{item}</li>
-        ))}
-      </ul>
+      <p>
+        {instructions.length > 100
+          ? `${instructions.slice(0, 100)}...`
+          : instructions}
+      </p>
 
-      <p>{instructions}</p>
+      {/* 👇 Button still visible, but uses same navigation */}
+      <div className="mt-auto">
+        <button
+          className="btn btn-primary btn-sm"
+          onClick={(e) => {
+            e.stopPropagation(); // prevent double trigger
+            handleCardClick();
+          }}
+        >
+          View Details
+        </button>
+      </div>
     </div>
   );
 };

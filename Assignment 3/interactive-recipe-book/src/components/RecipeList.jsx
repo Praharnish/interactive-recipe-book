@@ -1,138 +1,146 @@
-// Author: Harnish Prajapati, Krish Patel
-// Purpose: Load recipes from JSON and display them with search, sort, pagination, and auto-refresh
-
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import RecipeCard from "./RecipeCard";
-import Pagination from "./Pagination";
+import SearchBar from "./SearchBar";
 import SortDropdown from "./SortDropdown";
+import Pagination from "./Pagination";
+import { getAllRecipes } from "../utils/recipeData";
+import { searchRecipes, sortRecipes } from "../utils/recipefilter";
 
-const RecipeList = () => {
-  const [recipes, setRecipes] = useState([]);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [sortOrder, setSortOrder] = useState(""); // no sort selected by default
-  const [currentPage, setCurrentPage] = useState(1);
-  const [lastUpdated, setLastUpdated] = useState(null);
-  const recipesPerPage = 4;
+const RECIPES_PER_PAGE = 6;
 
-  const isMounted = useRef(true);
+const shuffleRecipes = (recipes) => {
+  const shuffled = [...recipes];
 
-  // Load recipes
-  const loadRecipes = async () => {
-    try {
-      const res = await fetch("/src/data/recipes.json");
-      if (!res.ok) throw new Error(`Failed to fetch: ${res.status}`);
-      const data = await res.json();
-      if (!isMounted.current) return;
-
-      // Shuffle data for visible refresh effect
-      const shuffled = [...data].sort(() => Math.random() - 0.5);
-
-      setRecipes(shuffled);
-      setLastUpdated(new Date());
-    } catch (err) {
-      console.error("Error loading recipes:", err);
-    }
-  };
-
-  // Initial load
-  useEffect(() => {
-    isMounted.current = true;
-    loadRecipes();
-    return () => {
-      isMounted.current = false;
-    };
-  }, []);
-
-  // Auto-refresh every 3 seconds
-  useEffect(() => {
-    const intervalId = setInterval(loadRecipes, 3000);
-    return () => clearInterval(intervalId);
-  }, []);
-
-  // Apply search and sort
-  const filteredRecipes = recipes
-    .filter((r) => r.name.toLowerCase().includes(searchQuery.toLowerCase()));
-
-  if (sortOrder === "asc") {
-    filteredRecipes.sort((a, b) => a.name.localeCompare(b.name));
-  } else if (sortOrder === "desc") {
-    filteredRecipes.sort((a, b) => b.name.localeCompare(a.name));
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
 
-  // Pagination
-  const totalPages = Math.ceil(filteredRecipes.length / recipesPerPage);
-  const indexOfLast = currentPage * recipesPerPage;
-  const indexOfFirst = indexOfLast - recipesPerPage;
-  const currentRecipes = filteredRecipes.slice(indexOfFirst, indexOfLast);
+  return shuffled;
+};
 
-  // Ensure current page is valid
+const RecipeList = () => {
+  const allRecipes = getAllRecipes();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const search = searchParams.get("search") || "";
+  const sort = searchParams.get("sort") || "";
+  const page = parseInt(searchParams.get("page") || "1", 10);
+
+  const [randomizedRecipes, setRandomizedRecipes] = useState([]);
+  const [lastUpdated, setLastUpdated] = useState(new Date());
+
   useEffect(() => {
-    if (totalPages === 0) return;
-    if (currentPage > totalPages) setCurrentPage(totalPages);
-  }, [totalPages, currentPage]);
+    const refreshRecipes = () => {
+      const latestRecipes = getAllRecipes();
+
+      if (sort === "") {
+        setRandomizedRecipes(shuffleRecipes(latestRecipes));
+      } else {
+        setRandomizedRecipes(latestRecipes);
+      }
+
+      setLastUpdated(new Date());
+    };
+
+    refreshRecipes();
+
+    const interval = setInterval(() => {
+      refreshRecipes();
+    }, 5 * 1000);
+
+    return () => clearInterval(interval);
+  }, [sort]);
+
+  const baseRecipes = !sort ? randomizedRecipes : allRecipes;
+
+  const filteredRecipes = useMemo(() => {
+    let results = searchRecipes(baseRecipes, search);
+
+    if (sort === "favorites") {
+      const favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+      results = results.filter((recipe) => favorites.includes(recipe.id));
+      return results;
+    }
+
+    if (sort === "asc" || sort === "desc") {
+      results = sortRecipes(results, sort);
+    }
+
+    return results;
+  }, [baseRecipes, search, sort]);
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredRecipes.length / RECIPES_PER_PAGE)
+  );
+
+  const currentPage = Math.min(page, totalPages);
+
+  const paginatedRecipes = filteredRecipes.slice(
+    (currentPage - 1) * RECIPES_PER_PAGE,
+    currentPage * RECIPES_PER_PAGE
+  );
+
+  const updateParams = (newValues) => {
+    const params = new URLSearchParams(searchParams);
+
+    Object.entries(newValues).forEach(([key, value]) => {
+      if (!value || value === "1") {
+        params.delete(key);
+      } else {
+        params.set(key, value);
+      }
+    });
+
+    setSearchParams(params);
+  };
 
   return (
-    <div>
-      <h2>Recipes</h2>
-      <p className="text-muted">
-        {lastUpdated
-          ? `Last updated: ${lastUpdated.toLocaleTimeString()}`
-          : `Last updated: (unknown)`}
+    <section>
+      <p className="text-muted mb-3">
+        Last updated: {lastUpdated.toLocaleTimeString()}
       </p>
 
-      {/* Search & sort */}
-      <div
-        style={{
-          display: "flex",
-          gap: "12px",
-          marginBottom: "16px",
-          flexWrap: "wrap",
-        }}
-      >
-        <input
-          type="text"
-          placeholder="Search recipes..."
-          value={searchQuery}
-          onChange={(e) => {
-            setSearchQuery(e.target.value);
-            setCurrentPage(1); // reset page on search
-          }}
-          style={{ padding: "8px", flex: "1 1 200px" }}
+      <div className="d-flex flex-column flex-md-row gap-3 mb-4">
+        <SearchBar
+          value={search}
+          onChange={(value) => updateParams({ search: value, page: "1" })}
         />
+
         <SortDropdown
-          sortOrder={sortOrder}
-          setSortOrder={setSortOrder}
-          setCurrentPage={setCurrentPage}
+          value={sort}
+          onChange={(value) => updateParams({ sort: value, page: "1" })}
         />
       </div>
 
-      {/* Recipe cards */}
-      <div
-        className="recipe-list"
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
-          gap: "16px",
-        }}
-      >
-        {currentRecipes.length > 0 ? (
-          currentRecipes.map((recipe) => (
-            <RecipeCard key={recipe.id} recipe={recipe} />
-          ))
-        ) : (
-          <p>No recipes found.</p>
-        )}
-      </div>
+      {paginatedRecipes.length === 0 ? (
+        <p>
+          {sort === "favorites" ? "No favorite recipes found." : "No recipes found."}
+        </p>
+      ) : (
+        <>
+          <div className="row g-4">
+            {paginatedRecipes.map((recipe) => (
+              <div className="col-md-6 col-lg-4" key={recipe.id}>
+                <RecipeCard recipe={recipe} />
+              </div>
+            ))}
+          </div>
 
-      {/* Pagination */}
-      {totalPages > 1 && (
-        <Pagination
-          currentPage={currentPage}
-          totalPages={totalPages}
-          onPageChange={(page) => setCurrentPage(page)}
-        />
+          <div className="mt-4">
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={(newPage) =>
+                updateParams({ page: String(newPage) })
+              }
+            />
+          </div>
+        </>
       )}
-    </div>
+    </section>
   );
 };
 

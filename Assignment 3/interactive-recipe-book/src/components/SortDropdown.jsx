@@ -1,19 +1,22 @@
-import React from "react";
-
-const SortDropdown = ({ sortOrder, setSortOrder, setCurrentPage }) => {
+const SortDropdown = ({ value, onChange }) => {
   return (
-    <select
-      value={sortOrder}
-      onChange={(e) => {
-        setSortOrder(e.target.value);
-        setCurrentPage(1); // reset to first page when sorting changes
-      }}
-      style={{ padding: "8px" }}
-    >
-      <option value="">-- Sort recipes --</option>
-      <option value="asc">Sort A → Z</option>
-      <option value="desc">Sort Z → A</option>
-    </select>
+    <div>
+      <label htmlFor="recipe-sort" className="form-label">
+        Sort Recipes
+      </label>
+
+      <select
+        id="recipe-sort"
+        className="form-select"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+      >
+        <option value="">-- Sort recipes --</option>
+        <option value="asc">Title A-Z</option>
+        <option value="desc">Title Z-A</option>
+        <option value="favorites">Favorites</option> {/* ⭐ NEW */}
+      </select>
+    </div>
   );
 };
 
