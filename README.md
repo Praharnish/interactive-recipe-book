@@ -1,93 +1,527 @@
-# Interactive Recipe Book
+# Interactive Recipe Book — Project Documentation
 
+> **Authors:** Harnish Prajapati, Krish Patel  
+> **Stack:** React 19 · Vite · Bootstrap · React Router DOM · LocalStorage  
+> **Structure:** Three iterative assignments, each building on the previous
 
+---
 
-## Getting started
+## Table of Contents
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+1. [Project Overview](#1-project-overview)
+2. [Repository Structure](#2-repository-structure)
+3. [Assignment 1 — Core CRUD & Form](#3-assignment-1--core-crud--form)
+4. [Assignment 2 — Search, Sort & Pagination](#4-assignment-2--search-sort--pagination)
+5. [Assignment 3 — Routing & Detail Views](#5-assignment-3--routing--detail-views)
+6. [Component Reference](#6-component-reference)
+7. [Utility Reference](#7-utility-reference)
+8. [Data Model](#8-data-model)
+9. [State Management](#9-state-management)
+10. [Getting Started](#10-getting-started)
+11. [Evolution Summary](#11-evolution-summary)
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+---
 
-## Add your files
+## 1. Project Overview
 
-* [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+**Interactive Recipe Book** is a React single-page application (SPA) that allows users to browse, search, sort, and add recipes. It was developed across three progressive assignments, each introducing new React concepts and features.
+
+| Feature | Assignment 1 | Assignment 2 | Assignment 3 |
+|---|---|---|---|
+| Display recipe cards | ✅ | ✅ | ✅ |
+| Add recipe via form | ✅ | ✅ | ✅ |
+| Form draft persistence | ✅ | ✅ | ✅ |
+| Favourite toggle | ✅ | ✅ | ✅ |
+| Search by name | — | ✅ | ✅ |
+| Sort A→Z / Z→A | — | ✅ | ✅ |
+| Pagination | — | ✅ | ✅ |
+| Auto-refresh (polling) | — | ✅ (3s) | ✅ (5s) |
+| Client-side routing | — | — | ✅ |
+| Recipe detail page | — | — | ✅ |
+| Navigation bar | — | — | ✅ |
+| 404 Not Found page | — | — | ✅ |
+
+---
+
+## 2. Repository Structure
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/HPPrajapati2906/interactive-recipe-book.git
-git branch -M main
-git push -uf origin main
+interactive-recipe-book-main/
+├── Aassignment 1/
+│   └── interactive-recipe-book/
+│       ├── src/
+│       │   ├── App.jsx
+│       │   ├── components/
+│       │   │   ├── RecipeCard.jsx
+│       │   │   ├── RecipeForm.jsx
+│       │   │   └── RecipeList.jsx
+│       │   ├── data/
+│       │   │   └── recipes.json
+│       │   ├── utils/
+│       │   │   └── storage.js
+│       │   ├── main.jsx
+│       │   ├── App.css
+│       │   └── index.css
+│       ├── index.html
+│       ├── package.json
+│       └── vite.config.js
+│
+├── Aassignment 2/
+│   └── interactive-recipe-book/
+│       └── src/
+│           ├── components/
+│           │   ├── Pagination.jsx       ← NEW
+│           │   ├── RecipeCard.jsx
+│           │   ├── RecipeForm.jsx
+│           │   ├── RecipeList.jsx       ← UPDATED
+│           │   ├── SearchBar.jsx        ← NEW
+│           │   └── SortDropdown.jsx     ← NEW
+│           └── utils/
+│               ├── recipefilter.js      ← NEW
+│               └── storage.js
+│
+└── Assignment 3/
+    └── interactive-recipe-book/
+        └── src/
+            ├── App.jsx                  ← UPDATED (router)
+            ├── components/
+            │   ├── NavigationBar.jsx    ← NEW
+            │   ├── Pagination.jsx
+            │   ├── RecipeCard.jsx       ← UPDATED
+            │   ├── RecipeForm.jsx       ← UPDATED
+            │   ├── RecipeList.jsx
+            │   ├── SearchBar.jsx
+            │   └── SortDropdown.jsx
+            ├── views/                   ← NEW directory
+            │   ├── AboutView.jsx
+            │   ├── HomeView.jsx
+            │   ├── NotFoundView.jsx
+            │   ├── RecipeDetailView.jsx
+            │   └── RecipesView.jsx
+            └── utils/
+                ├── recipeData.js        ← NEW
+                ├── recipefilter.js
+                └── storage.js
 ```
 
-## Integrate with your tools
+---
 
-* [Set up project integrations](https://gitlab.com/HPPrajapati2906/interactive-recipe-book/-/settings/integrations)
+## 3. Assignment 1 — Core CRUD & Form
 
-## Collaborate with your team
+### Goal
+Establish the foundational React app: display static recipes from a JSON file and allow users to add new recipes via a validated form.
 
-* [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+### Key Concepts Introduced
+- Functional components with `useState` and `useEffect`
+- Controlled form inputs
+- Email validation via the `validator` library
+- `localStorage` for draft persistence and recipe storage
+- `fetch` POST to a mock API (`jsonplaceholder.typicode.com`)
+- Optional image upload with `URL.createObjectURL`
 
-## Test and Deploy
+### Component Flow
 
-Use the built-in continuous integration in GitLab.
+```
+App
+ ├── RecipeList   → fetches /src/data/recipes.json → renders RecipeCard[]
+ └── RecipeForm   → validated form → POST → saves to localStorage
+```
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+### `App.jsx`
+The root component. Composes `RecipeList` and `RecipeForm` side by side under a single `<div>`.
 
-***
+```jsx
+const App = () => (
+  <div>
+    <h1>Recipe App</h1>
+    <RecipeList />
+    <RecipeForm />
+  </div>
+);
+```
 
-# Editing this README
+### `RecipeForm.jsx`
+A controlled form with five fields. Highlights:
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+- **Draft auto-save:** Every state change fires a `useEffect` that calls `saveFormDraft()`, persisting the partial form to `localStorage["formDraft"]`.
+- **Draft restore:** On mount, `loadFormDraft()` re-populates all fields if a draft exists.
+- **Validation:** `validator.isEmail(email)` gates submission; an `alert` is shown on failure.
+- **Submission:** A `fetch` POST is sent to JSONPlaceholder (mock API). On success, the recipe is appended to `localStorage["recipes"]`, the draft is cleared, and fields reset.
+- **Loading state:** The submit button reads `"Loading.."` while `status === "loading"`.
 
-## Suggestions for a good README
+| Field | Input Type | Notes |
+|---|---|---|
+| Email | `<input type="email">` | Validated with `validator.isEmail` |
+| Recipe Title | `<input type="text">` | Required |
+| Ingredients | `<input type="text">` | Comma-separated, split on submit |
+| Instructions | `<textarea>` | Required, 5 rows |
+| Image | `<input type="file">` | Optional; preview shown via object URL |
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+### `RecipeCard.jsx`
+Displays a single recipe. Uses `useState` to track local `isFavorite` state (seeded from `recipe.isFavorite`). A star button (`★` / `☆`) toggles the favourite status visually — state is local only in this version.
 
-## Name
-Choose a self-explaining name for your project.
+### `RecipeList.jsx`
+Fetches `recipes.json` on mount via `useEffect` and maps each entry to a `<RecipeCard>`.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+---
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+## 4. Assignment 2 — Search, Sort & Pagination
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+### Goal
+Extend the recipe list with live search, alphabetical sorting, client-side pagination, and an auto-refresh polling mechanism.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+### Key Concepts Introduced
+- `useRef` for tracking component mount state (avoiding stale async updates)
+- `setInterval` for polling / auto-refresh
+- Client-side filtering and sorting without external state management
+- Composable presentational components (`SearchBar`, `SortDropdown`, `Pagination`)
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### New & Updated Components
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+#### `RecipeList.jsx` (major update)
+Now owns all display logic:
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+```
+recipes (raw) 
+  → filter by searchQuery (.name.toLowerCase().includes)
+  → sort by sortOrder (asc / desc via .localeCompare)
+  → paginate (4 per page)
+  → render currentRecipes as <RecipeCard> grid
+```
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+**Auto-refresh:** A `setInterval` fires `loadRecipes()` every 3 seconds. Each fetch shuffles the data randomly so the refresh is visually apparent. A `useRef(true)` guard (`isMounted`) prevents state updates after unmount.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+**Pagination guard:** A `useEffect` watches `totalPages` and clamps `currentPage` so it never exceeds the last available page (e.g., after the search narrows results).
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+#### `SearchBar.jsx`
+Stateless controlled component. Receives `searchQuery` and `setSearchQuery` as props and renders a plain text `<input>`.
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+#### `SortDropdown.jsx`
+Stateless `<select>` with three options: unsorted (default), A→Z (`asc`), Z→A (`desc`). Resets `currentPage` to 1 on sort change to avoid empty pages.
 
-## License
-For open source projects, say how it is licensed.
+#### `Pagination.jsx`
+Renders Previous / numbered page buttons / Next. Disables Previous on page 1 and Next on the last page. Calls `onPageChange(page)` prop on every button click.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+```
+Props:
+  currentPage  : number   – active page (1-indexed)
+  totalPages   : number   – total page count
+  onPageChange : function – (pageNumber) => void
+```
+
+#### `recipefilter.js` (utility)
+Exports three pure functions for use outside `RecipeList` if needed:
+
+```js
+filterRecipes(recipes)           // pass-through (placeholder for future filters)
+sortRecipes(recipes, order)      // sorts by recipe.title asc/desc
+searchRecipes(recipes, query)    // matches title or any ingredient
+```
+
+> Note: `recipefilter.js` uses `recipe.title` while `RecipeList.jsx` uses `recipe.name`. The JSON data uses `name`; the utility was written ahead of the A3 data normalization.
+
+---
+
+## 5. Assignment 3 — Routing & Detail Views
+
+### Goal
+Introduce React Router DOM for multi-page navigation. Add a detail view per recipe, a navigation bar, an about page, and a 404 fallback.
+
+### Key Concepts Introduced
+- `react-router-dom` v6: `BrowserRouter`, `Routes`, `Route`, `Link`, `NavLink`
+- `useParams` to extract dynamic route segments (`:id`)
+- `useNavigate` and `useLocation` for programmatic navigation
+- Separation of concerns: **views** (pages) vs **components** (reusable UI)
+- `bootstrap` CSS framework integrated via npm import
+
+### Route Map
+
+| Path | View Component | Description |
+|---|---|---|
+| `/` | `HomeView` | Landing page / welcome screen |
+| `/recipes` | `RecipesView` | Recipe list with search, sort, pagination |
+| `/recipes/:id` | `RecipeDetailView` | Full detail for a single recipe |
+| `/about` | `AboutView` | About the application |
+| `*` | `NotFoundView` | 404 catch-all |
+
+### `App.jsx` (updated)
+Wraps everything in `<Routes>` and maps each path to its view. A persistent `<NavigationBar>` renders above the `<main>` container on every route.
+
+```jsx
+<>
+  <NavigationBar />
+  <main className="container mt-4">
+    <Routes>
+      <Route path="/" element={<HomeView />} />
+      <Route path="/recipes" element={<RecipesView />} />
+      <Route path="/recipes/:id" element={<RecipeDetailView />} />
+      <Route path="/about" element={<AboutView />} />
+      <Route path="*" element={<NotFoundView />} />
+    </Routes>
+  </main>
+</>
+```
+
+### `main.jsx` (updated)
+Wraps the application in `<BrowserRouter>` and imports Bootstrap's CSS before the custom `index.css`.
+
+```jsx
+createRoot(document.getElementById("root")).render(
+  <StrictMode>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </StrictMode>
+);
+```
+
+### `NavigationBar.jsx`
+Uses `<NavLink>` for all links so the active route receives the `active fw-bold` CSS classes automatically. Renders a dark Bootstrap navbar with links to Home, Recipes, and About.
+
+### `RecipeDetailView.jsx`
+The most complex view. Behaviour:
+
+1. Extracts `id` from URL via `useParams`.
+2. Calls `getRecipeById(id)` which merges JSON + localStorage recipes.
+3. Loads `localStorage["favorites"]` on mount.
+4. Renders a full-page card: image, title, date added, ingredients list, instructions.
+5. A favourite star button in the top-right corner persists the toggle to `localStorage["favorites"]`.
+6. A "Back to Recipes" button uses `useNavigate` + `useLocation` to return to `/recipes` while preserving any existing query string (e.g., current search/page state).
+7. If `id` is not found, renders a friendly "Recipe Not Found" error with a back button.
+
+### `recipeData.js` (utility)
+Normalises and merges recipes from two sources:
+
+```js
+getAllRecipes()   // merges recipes.json + localStorage["recipes"]
+                 // normalises: title = title || name
+                 //             dateAdded = dateAdded || "2026-03-01"
+
+getRecipeById(id) // calls getAllRecipes().find() by string-coerced id
+```
+
+This ensures user-submitted recipes (added via the form in Assignment 1/2) appear alongside the static JSON data in the detail view.
+
+---
+
+## 6. Component Reference
+
+### `RecipeCard`
+
+**Props:**
+
+| Prop | Type | Description |
+|---|---|---|
+| `recipe` | `object` | A single recipe object from the data source |
+
+**Behaviour:** Renders an image, recipe name, ingredients list, and instructions. Displays a favourite star toggle button. In A1/A2 the favourite state is local (lost on refresh); in A3 it is persisted via `localStorage` in `RecipeDetailView`.
+
+---
+
+### `RecipeForm`
+
+**Props:** None (self-contained).
+
+**State:**
+
+| State Variable | Purpose |
+|---|---|
+| `email` | Email field value |
+| `title` | Recipe title field value |
+| `ingredients` | Raw comma-separated ingredient string |
+| `instructions` | Instructions textarea value |
+| `image` | Object URL of selected file (or `null`) |
+| `message` | Success / error feedback string |
+| `status` | `""` / `"loading"` / `"success"` / `"error"` |
+
+---
+
+### `RecipeList`
+
+**Props:** None (self-contained).
+
+**Internal state:** `recipes`, `searchQuery`, `sortOrder`, `currentPage`, `lastUpdated`.
+
+**Renders:** Search input, `SortDropdown`, grid of `RecipeCard`s, `Pagination`.
+
+---
+
+### `Pagination`
+
+| Prop | Type | Description |
+|---|---|---|
+| `currentPage` | `number` | Currently active page (1-indexed) |
+| `totalPages` | `number` | Total number of pages |
+| `onPageChange` | `function` | Callback: `(pageNumber) => void` |
+
+---
+
+### `SortDropdown`
+
+| Prop | Type | Description |
+|---|---|---|
+| `sortOrder` | `string` | `""`, `"asc"`, or `"desc"` |
+| `setSortOrder` | `function` | State setter for sort order |
+| `setCurrentPage` | `function` | Resets pagination to page 1 on sort change |
+
+---
+
+### `SearchBar`
+
+| Prop | Type | Description |
+|---|---|---|
+| `searchQuery` | `string` | Controlled input value |
+| `setSearchQuery` | `function` | State setter |
+
+---
+
+### `NavigationBar` (A3)
+
+**Props:** None. Uses `NavLink` for active-state styling automatically.
+
+---
+
+## 7. Utility Reference
+
+### `storage.js`
+
+```js
+saveFormDraft(data)   // saves object to localStorage["formDraft"] as JSON
+loadFormDraft()       // parses and returns localStorage["formDraft"], or {}
+clearFormDraft()      // removes localStorage["formDraft"]
+
+saveFavorites(favorites)  // saves array to localStorage["favorites"]
+loadFavorites()           // returns array from localStorage["favorites"], or []
+```
+
+---
+
+### `recipefilter.js`
+
+```js
+filterRecipes(recipes)           // identity pass-through (future use)
+sortRecipes(recipes, order)      // sorts by recipe.title; order: "asc" | "desc"
+searchRecipes(recipes, query)    // filters by title or any ingredient match
+```
+
+---
+
+### `recipeData.js` (A3)
+
+```js
+getAllRecipes()        // merges + normalises JSON and localStorage recipes
+getRecipeById(id)      // finds a single recipe by id (string or number)
+```
+
+---
+
+## 8. Data Model
+
+### Static Recipe (`recipes.json`)
+
+```json
+{
+  "id": 1,
+  "name": "Spaghetti Bolognese",
+  "title": "Spaghetti Bolognese",
+  "ingredients": ["pasta", "ground beef", "tomato sauce"],
+  "instructions": "Cook pasta. Brown beef. Mix with sauce.",
+  "image": "https://example.com/image.jpg",
+  "dateAdded": "2026-01-15"
+}
+```
+
+> Both `name` and `title` may be present. `recipeData.js` normalises these to always have a `title`.
+
+### User-Submitted Recipe (localStorage)
+
+```json
+{
+  "id": 1712345678000,
+  "email": "user@example.com",
+  "title": "My Custom Recipe",
+  "ingredients": ["flour", "sugar", "eggs"],
+  "instructions": "Mix and bake.",
+  "image": "blob:http://localhost:5173/..."
+}
+```
+
+> `id` is `Date.now()` at submission time. `image` is a temporary blob URL — it will not persist across sessions.
+
+---
+
+## 9. State Management
+
+This project uses **local component state only** (no Redux, Context, or Zustand). Cross-session persistence is handled entirely via `localStorage`.
+
+| Data | Storage | Scope |
+|---|---|---|
+| Recipe list (JSON) | `fetch` from static file | Read-only, in-memory |
+| User recipes | `localStorage["recipes"]` | Persistent across sessions |
+| Form draft | `localStorage["formDraft"]` | Persistent, cleared on submit |
+| Favourites | `localStorage["favorites"]` | Persistent across sessions |
+| Search query | `useState` in `RecipeList` | Component lifetime only |
+| Sort order | `useState` in `RecipeList` | Component lifetime only |
+| Current page | `useState` in `RecipeList` | Component lifetime only |
+
+---
+
+## 10. Getting Started
+
+### Prerequisites
+- Node.js 18+
+- npm 9+
+
+### Installation & Development
+
+```bash
+# Clone or unzip the project, then navigate to an assignment folder:
+cd "Assignment 3/interactive-recipe-book"
+
+# Install dependencies
+npm install
+
+# Start the development server
+npm run dev
+```
+
+The app will be available at `http://localhost:5173` by default.
+
+### Available Scripts
+
+| Script | Command | Description |
+|---|---|---|
+| Dev server | `npm run dev` | Starts Vite HMR dev server |
+| Production build | `npm run build` | Outputs to `dist/` |
+| Preview build | `npm run preview` | Serves the production build locally |
+| Lint | `npm run lint` | Runs ESLint across all source files |
+
+### Dependencies
+
+| Package | Version | Purpose |
+|---|---|---|
+| `react` | ^19.2.0 | UI library |
+| `react-dom` | ^19.2.0 | DOM renderer |
+| `react-router-dom` | ^7.x | Client-side routing (A3 only) |
+| `bootstrap` | ^5.x | CSS framework (A3 only) |
+| `validator` | ^13.15.26 | Email validation in form |
+| `vite` | ^7.2.4 | Build tool and dev server |
+
+---
+
+## 11. Evolution Summary
+
+```
+Assignment 1                Assignment 2                 Assignment 3
+──────────────              ──────────────               ──────────────
+Static recipe display  →    + Live search            →   + React Router
+Add recipe form             + A→Z / Z→A sort             + Multi-page views
+Email validation            + Pagination (4/page)         + Recipe detail page
+Draft auto-save             + Auto-refresh (3s poll)      + Auto-refresh (5s poll)
+                                                           + NavigationBar
+Favourite toggle            + SortDropdown                + 404 fallback
+localStorage CRUD           + recipefilter.js             + recipeData.js
+                                                           + Bootstrap styling
+```
+
+Each assignment is a standalone, runnable project. Assignment 3 represents the most complete version and is the recommended starting point for further development.
