@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-const NotFoundView = () => {
+const NotFound = () => {
   return (
     <section className="text-center py-5">
       <h1>404 - Page Not Found</h1>
@@ -12,4 +12,4 @@ const NotFoundView = () => {
   );
 };
 
-export default NotFoundView;
+export default NotFound;

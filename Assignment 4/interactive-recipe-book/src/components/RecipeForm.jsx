@@ -3,11 +3,15 @@
 
 import { useState, useEffect } from "react";
 import { useRevalidator } from "react-router-dom";
-import validator from "validator";
 import { saveFormDraft, clearFormDraft, loadFormDraft } from "../utils/storage";
+import { splitIngredients } from "../utils/helpers";
+import useRecipeValidation from "../hooks/useRecipeValidation";
+import FormInput from "./form/FormInput";
+import FormTextarea from "./form/FormTextarea";
 
 const RecipeForm = () => {
   const revalidator = useRevalidator();
+  const { validateEmail } = useRecipeValidation();
   const [email, setEmail] = useState("");
   const [title, setTitle] = useState("");
   const [ingredients, setIngredients] = useState("");
@@ -40,7 +44,7 @@ const RecipeForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!validator.isEmail(email)) {
+    if (!validateEmail(email)) {
       setMessage("Please enter a valid email address.");
       setStatus("error");
       return;
@@ -50,10 +54,7 @@ const RecipeForm = () => {
     setMessage("");
 
     try {
-      const recipeIngredients = ingredients
-        .split(",")
-        .map((item) => item.trim())
-        .filter((item) => item !== "");
+      const recipeIngredients = splitIngredients(ingredients);
 
       const response = await fetch("https://jsonplaceholder.typicode.com/posts", {
         method: "POST",
@@ -126,53 +127,45 @@ const RecipeForm = () => {
       )}
 
       <form className="recipe-form" onSubmit={handleSubmit}>
-        <div className="form-group">
-          <label htmlFor="email">Email Address</label>
-          <input
-            id="email"
-            type="email"
-            placeholder="example@email.com"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-        </div>
+        <FormInput
+          id="email"
+          label="Email Address"
+          type="email"
+          placeholder="example@email.com"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          required
+        />
 
-        <div className="form-group">
-          <label htmlFor="title">Recipe Title</label>
-          <input
-            id="title"
-            type="text"
-            placeholder="Recipe name"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            required
-          />
-        </div>
+        <FormInput
+          id="title"
+          label="Recipe Title"
+          type="text"
+          placeholder="Recipe name"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          required
+        />
 
-        <div className="form-group">
-          <label htmlFor="ingredients">Ingredients</label>
-          <input
-            id="ingredients"
-            type="text"
-            placeholder="Comma separated ingredients"
-            value={ingredients}
-            onChange={(e) => setIngredients(e.target.value)}
-            required
-          />
-        </div>
+        <FormInput
+          id="ingredients"
+          label="Ingredients"
+          type="text"
+          placeholder="Comma separated ingredients"
+          value={ingredients}
+          onChange={(e) => setIngredients(e.target.value)}
+          required
+        />
 
-        <div className="form-group">
-          <label htmlFor="instructions">Instructions</label>
-          <textarea
-            id="instructions"
-            placeholder="Step-by-step instructions"
-            value={instructions}
-            onChange={(e) => setInstructions(e.target.value)}
-            rows={5}
-            required
-          />
-        </div>
+        <FormTextarea
+          id="instructions"
+          label="Instructions"
+          placeholder="Step-by-step instructions"
+          value={instructions}
+          onChange={(e) => setInstructions(e.target.value)}
+          rows={5}
+          required
+        />
 
         <div className="form-group">
           <label htmlFor="image">Recipe Image (optional)</label>

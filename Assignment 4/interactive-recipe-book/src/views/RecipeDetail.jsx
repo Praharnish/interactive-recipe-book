@@ -8,7 +8,7 @@ import {
 import { useState } from "react";
 import { loadFavorites, saveFavorites } from "../utils/storage";
 
-const RecipeDetailView = () => {
+const RecipeDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
@@ -92,20 +92,20 @@ const RecipeDetailView = () => {
         <p>{recipe.instructions}</p>
 
         <div className="mt-4 d-flex gap-2">
-            <button
+          <button
             className="btn btn-secondary"
             onClick={() => navigate(`/recipes${location.search}`)}
-            >
+          >
             Back to Recipes
-            </button>
+          </button>
 
-            <Link to="/" className="btn btn-outline-primary">
-                Home
-            </Link>
+          <Link to="/" className="btn btn-outline-primary">
+            Home
+          </Link>
         </div>
       </div>
     </article>
   );
 };
 
-export default RecipeDetailView;
+export default RecipeDetail;

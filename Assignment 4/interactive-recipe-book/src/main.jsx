@@ -6,40 +6,52 @@ import {
 } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./index.css";
-import App from "./App.jsx";
-import HomeView from "./views/HomeView";
-import RecipesView from "./views/RecipesView";
-import RecipeDetailView from "./views/RecipeDetailView";
-import AboutView from "./views/AboutView";
-import NotFoundView from "./views/NotFoundView";
-import { recipesLoader } from "./utils/recipeData";
+import AppLayout from "./views/AppLayout";
+import Home from "./views/Home";
+import RecipeLayout from "./views/RecipeLayout";
+import RecipeIndex from "./views/RecipeIndex";
+import RecipeDetail from "./views/RecipeDetail";
+import About from "./views/About";
+import Contact from "./views/Contact";
+import NotFound from "./views/NotFound";
+import { recipeLoader } from "./utils/recipeLoader";
 
 const router = createBrowserRouter([
   {
     id: "root",
     path: "/",
-    loader: recipesLoader,
-    element: <App />,
+    loader: recipeLoader,
+    element: <AppLayout />,
     children: [
       {
         index: true,
-        element: <HomeView />,
+        element: <Home />,
       },
       {
         path: "recipes",
-        element: <RecipesView />,
+        element: <RecipeLayout />,
+        children: [
+          {
+            index: true,
+            element: <RecipeIndex />,
+          },
+          {
+            path: ":id",
+            element: <RecipeDetail />,
+          },
+        ],
       },
       {
-        path: "recipes/:id",
-        element: <RecipeDetailView />,
+        path: "contact",
+        element: <Contact />,
       },
       {
         path: "about",
-        element: <AboutView />,
+        element: <About />,
       },
       {
         path: "*",
-        element: <NotFoundView />,
+        element: <NotFound />,
       },
     ],
   },

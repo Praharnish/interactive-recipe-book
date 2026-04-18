@@ -4,6 +4,7 @@ import RecipeCard from "./RecipeCard";
 import SearchBar from "./SearchBar";
 import SortDropdown from "./SortDropdown";
 import OrderDropdown from "./OrderDropdown";
+import CategoryDropdown from "./CategoryDropdown";
 import Pagination from "./Pagination";
 import { searchRecipes, sortRecipes } from "../utils/recipefilter";
 import { loadFavorites } from "../utils/storage";
@@ -20,7 +21,16 @@ const RecipeList = () => {
   const search = searchParams.get("search") || "";
   const sort = searchParams.get("sort") || "";
   const order = searchParams.get("order") || "";
+  const category = searchParams.get("category") || "";
   const page = parseInt(searchParams.get("page") || "1", 10);
+
+  const categories = useMemo(() => {
+    return [...new Set(
+      allRecipes
+        .map((recipe) => recipe.category)
+        .filter((item) => Boolean(item))
+    )].sort((a, b) => a.localeCompare(b));
+  }, [allRecipes]);
 
   useEffect(() => {
     const shuffleRecipes = (recipes) => {
@@ -58,6 +68,10 @@ const RecipeList = () => {
   const filteredRecipes = useMemo(() => {
     let results = searchRecipes(baseRecipes, search);
 
+    if (category) {
+      results = results.filter((recipe) => recipe.category === category);
+    }
+
     if (sort === "favorites") {
       const favorites = loadFavorites();
       const favoritesMap = new Map(
@@ -85,7 +99,7 @@ const RecipeList = () => {
     }
 
     return results;
-  }, [baseRecipes, search, sort, order]);
+  }, [baseRecipes, search, category, sort, order]);
 
   const totalPages = Math.max(
     1,
@@ -128,6 +142,12 @@ const RecipeList = () => {
         <SortDropdown
           value={sort}
           onChange={(value) => updateParams({ sort: value, page: "1" })}
+        />
+
+        <CategoryDropdown
+          categories={categories}
+          value={category}
+          onChange={(value) => updateParams({ category: value, page: "1" })}
         />
 
         <OrderDropdown

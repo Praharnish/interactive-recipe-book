@@ -1,10 +1,10 @@
 import { Outlet } from "react-router-dom";
-import NavigationBar from "./components/NavigationBar";
+import Navbar from "../components/Navbar";
 
-const App = () => {
+const AppLayout = () => {
   return (
     <>
-      <NavigationBar />
+      <Navbar />
 
       <main className="container mt-4">
         <Outlet />
@@ -13,4 +13,4 @@ const App = () => {
   );
 };
 
-export default App;
+export default AppLayout;

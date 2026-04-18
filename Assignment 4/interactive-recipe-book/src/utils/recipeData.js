@@ -17,11 +17,3 @@ export const getAllRecipes = () => {
 
   return [...normalizedJsonRecipes, ...normalizedLocalRecipes];
 };
-
-export const recipesLoader = () => {
-  return { recipes: getAllRecipes() };
-};
-
-export const getRecipeById = (recipes, id) => {
-  return recipes.find((recipe) => String(recipe.id) === String(id));
-};

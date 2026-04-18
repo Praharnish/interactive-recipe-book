@@ -1,4 +1,4 @@
-const AboutView = () => {
+const About = () => {
   return (
     <section>
       <h1>About</h1>
@@ -11,4 +11,4 @@ const AboutView = () => {
   );
 };
 
-export default AboutView;
+export default About;

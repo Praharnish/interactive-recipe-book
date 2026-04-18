@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 
-const HomeView = () => {
+const Home = () => {
   const navigate = useNavigate();
 
   return (
@@ -20,4 +20,4 @@ const HomeView = () => {
   );
 };
 
-export default HomeView;
+export default Home;

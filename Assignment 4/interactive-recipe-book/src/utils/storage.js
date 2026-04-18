@@ -50,6 +50,10 @@ export const normalizeFavorites = (favorites) => {
 
 export const saveFavorites = (favorites) => {
   localStorage.setItem("favorites", JSON.stringify(normalizeFavorites(favorites)));
+
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event("favorites-updated"));
+  }
 };
 
 export const loadFavorites = () => {

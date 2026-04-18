@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 
-const NavigationBar = () => {
+const Navbar = () => {
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
       <div className="container">
@@ -28,6 +28,15 @@ const NavigationBar = () => {
           </NavLink>
 
           <NavLink
+            to="/contact"
+            className={({ isActive }) =>
+              `nav-link ${isActive ? "active fw-bold" : ""}`
+            }
+          >
+            Add Recipe
+          </NavLink>
+
+          <NavLink
             to="/about"
             className={({ isActive }) =>
               `nav-link ${isActive ? "active fw-bold" : ""}`
@@ -41,4 +50,4 @@ const NavigationBar = () => {
   );
 };
 
-export default NavigationBar;
+export default Navbar;
