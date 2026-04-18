@@ -1,0 +1,147 @@
+import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import RecipeCard from "./RecipeCard";
+import SearchBar from "./SearchBar";
+import SortDropdown from "./SortDropdown";
+import Pagination from "./Pagination";
+import { getAllRecipes } from "../utils/recipeData";
+import { searchRecipes, sortRecipes } from "../utils/recipefilter";
+
+const RECIPES_PER_PAGE = 6;
+
+const shuffleRecipes = (recipes) => {
+  const shuffled = [...recipes];
+
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+
+  return shuffled;
+};
+
+const RecipeList = () => {
+  const allRecipes = getAllRecipes();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const search = searchParams.get("search") || "";
+  const sort = searchParams.get("sort") || "";
+  const page = parseInt(searchParams.get("page") || "1", 10);
+
+  const [randomizedRecipes, setRandomizedRecipes] = useState([]);
+  const [lastUpdated, setLastUpdated] = useState(new Date());
+
+  useEffect(() => {
+    const refreshRecipes = () => {
+      const latestRecipes = getAllRecipes();
+
+      if (sort === "") {
+        setRandomizedRecipes(shuffleRecipes(latestRecipes));
+      } else {
+        setRandomizedRecipes(latestRecipes);
+      }
+
+      setLastUpdated(new Date());
+    };
+
+    refreshRecipes();
+
+    const interval = setInterval(() => {
+      refreshRecipes();
+    }, 5 * 1000);
+
+    return () => clearInterval(interval);
+  }, [sort]);
+
+  const baseRecipes = !sort ? randomizedRecipes : allRecipes;
+
+  const filteredRecipes = useMemo(() => {
+    let results = searchRecipes(baseRecipes, search);
+
+    if (sort === "favorites") {
+      const favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+      results = results.filter((recipe) => favorites.includes(recipe.id));
+      return results;
+    }
+
+    if (sort === "asc" || sort === "desc") {
+      results = sortRecipes(results, sort);
+    }
+
+    return results;
+  }, [baseRecipes, search, sort]);
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredRecipes.length / RECIPES_PER_PAGE)
+  );
+
+  const currentPage = Math.min(page, totalPages);
+
+  const paginatedRecipes = filteredRecipes.slice(
+    (currentPage - 1) * RECIPES_PER_PAGE,
+    currentPage * RECIPES_PER_PAGE
+  );
+
+  const updateParams = (newValues) => {
+    const params = new URLSearchParams(searchParams);
+
+    Object.entries(newValues).forEach(([key, value]) => {
+      if (!value || value === "1") {
+        params.delete(key);
+      } else {
+        params.set(key, value);
+      }
+    });
+
+    setSearchParams(params);
+  };
+
+  return (
+    <section>
+      <p className="text-muted mb-3">
+        Last updated: {lastUpdated.toLocaleTimeString()}
+      </p>
+
+      <div className="d-flex flex-column flex-md-row gap-3 mb-4">
+        <SearchBar
+          value={search}
+          onChange={(value) => updateParams({ search: value, page: "1" })}
+        />
+
+        <SortDropdown
+          value={sort}
+          onChange={(value) => updateParams({ sort: value, page: "1" })}
+        />
+      </div>
+
+      {paginatedRecipes.length === 0 ? (
+        <p>
+          {sort === "favorites" ? "No favorite recipes found." : "No recipes found."}
+        </p>
+      ) : (
+        <>
+          <div className="row g-4">
+            {paginatedRecipes.map((recipe) => (
+              <div className="col-md-6 col-lg-4" key={recipe.id}>
+                <RecipeCard recipe={recipe} />
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-4">
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={(newPage) =>
+                updateParams({ page: String(newPage) })
+              }
+            />
+          </div>
+        </>
+      )}
+    </section>
+  );
+};
+
+export default RecipeList;
