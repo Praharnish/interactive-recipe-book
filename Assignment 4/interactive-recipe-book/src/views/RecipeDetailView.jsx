@@ -1,5 +1,5 @@
 import { Link, useParams, useNavigate, useLocation } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { getRecipeById } from "../utils/recipeData";
 
 const RecipeDetailView = () => {
@@ -8,12 +8,10 @@ const RecipeDetailView = () => {
   const location = useLocation();
   const recipe = getRecipeById(id);
 
-  const [favorites, setFavorites] = useState([]);
-
-  useEffect(() => {
+  const [favorites, setFavorites] = useState(() => {
     const storedFavorites = JSON.parse(localStorage.getItem("favorites")) || [];
-    setFavorites(storedFavorites);
-  }, []);
+    return storedFavorites;
+  });
 
   if (!recipe) {
     return (

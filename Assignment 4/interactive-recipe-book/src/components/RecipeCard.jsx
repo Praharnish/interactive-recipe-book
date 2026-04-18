@@ -1,7 +1,7 @@
 // Author: Harnish Prajapati, Krish Patel
 // Purpose: Displays recipe card with favorite toggle and navigation to detail page
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 
 const RecipeCard = ({ recipe }) => {
@@ -12,12 +12,10 @@ const RecipeCard = ({ recipe }) => {
   const { id, title, name, instructions, image } = recipe;
   const recipeTitle = title || name;
 
-  const [favorites, setFavorites] = useState([]);
-
-  useEffect(() => {
+  const [favorites, setFavorites] = useState(() => {
     const stored = JSON.parse(localStorage.getItem("favorites")) || [];
-    setFavorites(stored);
-  }, []);
+    return stored;
+  });
 
   const isFavorite = favorites.includes(id);
 
