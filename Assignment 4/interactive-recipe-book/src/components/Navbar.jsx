@@ -5,9 +5,9 @@ import { NavLink } from "react-router-dom";
 
 const Navbar = () => {
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
+    <nav className="navbar navbar-expand-lg app-navbar">
       <div className="container">
-        <NavLink className="navbar-brand d-inline-flex align-items-center gap-2" to="/">
+        <NavLink className="navbar-brand app-brand d-inline-flex align-items-center gap-2" to="/">
           <img
             src="/recipe-book.ico"
             alt="Recipe Book Icon"
@@ -17,7 +17,7 @@ const Navbar = () => {
           Recipe Book
         </NavLink>
 
-        <div className="navbar-nav">
+        <div className="navbar-nav ms-auto">
           <NavLink
             to="/"
             className={({ isActive }) =>

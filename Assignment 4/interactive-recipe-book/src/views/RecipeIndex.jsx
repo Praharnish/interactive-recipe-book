@@ -38,15 +38,15 @@ const RecipeIndex = () => {
   };
 
   return (
-    <>
-      <h1 className="mb-4">Recipes</h1>
+    <section className="recipes-page">
+      <h1 className="page-title mb-4">Recipes</h1>
       <RecipeStats recipes={recipes} favorites={favorites} />
       <RecipeList
         recipes={recipes}
         favorites={favorites}
         onToggleFavorite={handleToggleFavorite}
       />
-    </>
+    </section>
   );
 };
 

@@ -58,10 +58,10 @@ const RecipeStats = ({ recipes, favorites }) => {
   }, [recipes, favorites]);
 
   return (
-    <section className="mb-4">
+    <section className="stats-panel mb-4">
       <div className="row g-3">
         <div className="col-12 col-md-6 col-xl-3">
-          <div className="card h-100 shadow-sm">
+          <div className="card stat-card h-100 shadow-sm">
             <div className="card-body">
               <h6 className="text-muted">Total Recipes</h6>
               <p className="fs-4 mb-0">{stats.totalRecipes}</p>
@@ -70,7 +70,7 @@ const RecipeStats = ({ recipes, favorites }) => {
         </div>
 
         <div className="col-12 col-md-6 col-xl-3">
-          <div className="card h-100 shadow-sm">
+          <div className="card stat-card h-100 shadow-sm">
             <div className="card-body">
               <h6 className="text-muted">Unique Categories/Tags</h6>
               <p className="fs-4 mb-0">{stats.uniqueLabelCount}</p>
@@ -79,7 +79,7 @@ const RecipeStats = ({ recipes, favorites }) => {
         </div>
 
         <div className="col-12 col-md-6 col-xl-3">
-          <div className="card h-100 shadow-sm">
+          <div className="card stat-card h-100 shadow-sm">
             <div className="card-body">
               <h6 className="text-muted">Most Common Category/Tag</h6>
               <p className="fs-4 mb-0">{stats.mostCommonLabel}</p>
@@ -88,7 +88,7 @@ const RecipeStats = ({ recipes, favorites }) => {
         </div>
 
         <div className="col-12 col-md-6 col-xl-3">
-          <div className="card h-100 shadow-sm">
+          <div className="card stat-card h-100 shadow-sm">
             <div className="card-body">
               <h6 className="text-muted">Favorited Recipes</h6>
               <p className="fs-4 mb-0">{stats.favoritedCount}</p>

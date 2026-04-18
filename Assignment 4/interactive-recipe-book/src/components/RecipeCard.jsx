@@ -47,18 +47,20 @@ const RecipeCard = ({ recipe, isFavorite, onToggleFavorite }) => {
         </button>
       </div>
 
+      <div className="recipe-card-content">
       <h3>{recipeTitle}</h3>
 
-      <p>
-        {instructions.length > 100
-          ? `${instructions.slice(0, 100)}...`
-          : instructions}
-      </p>
+        <p>
+          {instructions.length > 100
+            ? `${instructions.slice(0, 100)}...`
+            : instructions}
+        </p>
+      </div>
 
       {/* 👇 Button still visible, but uses same navigation */}
       <div className="mt-auto">
         <button
-          className="btn btn-primary btn-sm"
+          className="btn btn-primary btn-sm recipe-detail-btn"
           onClick={(e) => {
             e.stopPropagation(); // prevent double trigger
             handleCardClick();

@@ -14,6 +14,7 @@ const RecipeForm = () => {
   const { validateEmail } = useRecipeValidation();
   const [email, setEmail] = useState("");
   const [title, setTitle] = useState("");
+  const [category, setCategory] = useState("");
   const [ingredients, setIngredients] = useState("");
   const [instructions, setInstructions] = useState("");
   const [image, setImage] = useState(null);
@@ -25,6 +26,7 @@ const RecipeForm = () => {
     if (draft) {
       setEmail(draft.email || "");
       setTitle(draft.title || "");
+      setCategory(draft.category || "");
       setIngredients(draft.ingredients || "");
       setInstructions(draft.instructions || "");
       setImage(draft.image || null);
@@ -35,11 +37,12 @@ const RecipeForm = () => {
     saveFormDraft({
       email,
       title,
+      category,
       ingredients,
       instructions,
       image,
     });
-  }, [email, title, ingredients, instructions, image]);
+  }, [email, title, category, ingredients, instructions, image]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -64,6 +67,7 @@ const RecipeForm = () => {
         body: JSON.stringify({
           email,
           title,
+          category,
           ingredients: recipeIngredients,
           instructions,
           image,
@@ -80,6 +84,7 @@ const RecipeForm = () => {
         id: Date.now(),
         email,
         title,
+        category,
         ingredients: recipeIngredients,
         instructions,
         image,
@@ -95,6 +100,7 @@ const RecipeForm = () => {
 
       setEmail("");
       setTitle("");
+      setCategory("");
       setIngredients("");
       setInstructions("");
       setImage(null);
@@ -146,6 +152,23 @@ const RecipeForm = () => {
           onChange={(e) => setTitle(e.target.value)}
           required
         />
+
+        <div className="form-group">
+          <label htmlFor="category">Category</label>
+          <select
+            id="category"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            required
+          >
+            <option value="">Select category</option>
+            <option value="Breakfast">Breakfast</option>
+            <option value="Lunch">Lunch</option>
+            <option value="Dinner">Dinner</option>
+            <option value="Dessert">Dessert</option>
+            <option value="Drink">Drink</option>
+          </select>
+        </div>
 
         <FormInput
           id="ingredients"

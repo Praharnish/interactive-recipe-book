@@ -4,7 +4,7 @@
 
 const About = () => {
   return (
-    <section>
+    <section className="content-page">
       <h1>About</h1>
       <p>
         This Interactive Recipe Book is a React single page application built

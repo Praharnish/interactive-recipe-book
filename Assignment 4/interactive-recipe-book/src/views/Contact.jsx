@@ -6,8 +6,8 @@ import RecipeForm from "../components/RecipeForm";
 
 const Contact = () => {
   return (
-    <section>
-      <h1 className="mb-4">Add Recipe</h1>
+    <section className="content-page">
+      <h1 className="page-title mb-4">Add Recipe</h1>
       <RecipeForm />
     </section>
   );

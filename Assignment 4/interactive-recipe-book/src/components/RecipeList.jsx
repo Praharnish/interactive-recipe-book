@@ -129,12 +129,12 @@ const RecipeList = ({ recipes, favorites, onToggleFavorite }) => {
   };
 
   return (
-    <section>
+    <section className="recipe-list-section">
       <p className="text-muted mb-3">
         Last updated: {lastUpdated.toLocaleTimeString()}
       </p>
 
-      <div className="d-flex flex-column flex-md-row gap-3 mb-4">
+      <div className="filters-panel d-flex flex-column flex-md-row gap-3 mb-4">
         <SearchBar
           value={search}
           onChange={(value) => updateParams({ search: value, page: "1" })}
@@ -158,7 +158,7 @@ const RecipeList = ({ recipes, favorites, onToggleFavorite }) => {
       </div>
 
       {paginatedRecipes.length === 0 ? (
-        <p>
+        <p className="empty-state-message">
           {sort === "favorites" ? "No favorite recipes found." : "No recipes found."}
         </p>
       ) : (
