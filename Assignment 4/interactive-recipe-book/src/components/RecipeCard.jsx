@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
+import { loadFavorites, saveFavorites } from "../utils/storage";
 
 const RecipeCard = ({ recipe }) => {
   const navigate = useNavigate();
@@ -13,11 +14,10 @@ const RecipeCard = ({ recipe }) => {
   const recipeTitle = title || name;
 
   const [favorites, setFavorites] = useState(() => {
-    const stored = JSON.parse(localStorage.getItem("favorites")) || [];
-    return stored;
+    return loadFavorites();
   });
 
-  const isFavorite = favorites.includes(id);
+  const isFavorite = favorites.some((favorite) => favorite.id === id);
 
   // ⭐ Toggle favorite WITHOUT navigating
   const toggleFavorite = (e) => {
@@ -26,13 +26,13 @@ const RecipeCard = ({ recipe }) => {
     let updated;
 
     if (isFavorite) {
-      updated = favorites.filter((favId) => favId !== id);
+      updated = favorites.filter((favorite) => favorite.id !== id);
     } else {
-      updated = [...favorites, id];
+      updated = [...favorites, { id, favoritedAt: new Date().toISOString() }];
     }
 
     setFavorites(updated);
-    localStorage.setItem("favorites", JSON.stringify(updated));
+    saveFavorites(updated);
   };
 
   // 👉 Navigate when card is clicked

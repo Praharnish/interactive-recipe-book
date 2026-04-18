@@ -30,11 +30,39 @@ export const clearFormDraft = () => {
 
 
 // for favourites
+export const normalizeFavorites = (favorites) => {
+  const baseTime = Date.now();
+
+  return (favorites || []).map((favorite, index) => {
+    if (typeof favorite === "object" && favorite !== null) {
+      return {
+        id: favorite.id,
+        favoritedAt: favorite.favoritedAt || new Date().toISOString(),
+      };
+    }
+
+    return {
+      id: favorite,
+      favoritedAt: new Date(baseTime + index).toISOString(),
+    };
+  });
+};
+
 export const saveFavorites = (favorites) => {
-  localStorage.setItem("favorites", JSON.stringify(favorites));
+  localStorage.setItem("favorites", JSON.stringify(normalizeFavorites(favorites)));
 };
 
 export const loadFavorites = () => {
   const saved = localStorage.getItem("favorites");
-  return saved ? JSON.parse(saved) : [];
+
+  if (!saved) {
+    return [];
+  }
+
+  try {
+    return normalizeFavorites(JSON.parse(saved));
+  } catch (err) {
+    console.error("Error parsing saved favorites:", err);
+    return [];
+  }
 };

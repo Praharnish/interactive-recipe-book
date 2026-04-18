@@ -3,9 +3,11 @@ import { useSearchParams } from "react-router-dom";
 import RecipeCard from "./RecipeCard";
 import SearchBar from "./SearchBar";
 import SortDropdown from "./SortDropdown";
+import OrderDropdown from "./OrderDropdown";
 import Pagination from "./Pagination";
 import { getAllRecipes } from "../utils/recipeData";
 import { searchRecipes, sortRecipes } from "../utils/recipefilter";
+import { loadFavorites } from "../utils/storage";
 
 const RECIPES_PER_PAGE = 6;
 
@@ -26,6 +28,7 @@ const RecipeList = () => {
 
   const search = searchParams.get("search") || "";
   const sort = searchParams.get("sort") || "";
+  const order = searchParams.get("order") || "";
   const page = parseInt(searchParams.get("page") || "1", 10);
 
   const [randomizedRecipes, setRandomizedRecipes] = useState([]);
@@ -59,17 +62,33 @@ const RecipeList = () => {
     let results = searchRecipes(baseRecipes, search);
 
     if (sort === "favorites") {
-      const favorites = JSON.parse(localStorage.getItem("favorites")) || [];
-      results = results.filter((recipe) => favorites.includes(recipe.id));
+      const favorites = loadFavorites();
+      const favoritesMap = new Map(
+        favorites.map((favorite) => [String(favorite.id), favorite.favoritedAt])
+      );
+
+      results = results.filter((recipe) => favoritesMap.has(String(recipe.id)));
+
+      if (order === "asc" || order === "desc") {
+        results = sortRecipes(results, order);
+      } else {
+        results = [...results].sort((a, b) => {
+          const favoritedAtA = favoritesMap.get(String(a.id)) || "";
+          const favoritedAtB = favoritesMap.get(String(b.id)) || "";
+
+          return favoritedAtA.localeCompare(favoritedAtB);
+        });
+      }
+
       return results;
     }
 
-    if (sort === "asc" || sort === "desc") {
-      results = sortRecipes(results, sort);
+    if (order === "asc" || order === "desc") {
+      results = sortRecipes(results, order);
     }
 
     return results;
-  }, [baseRecipes, search, sort]);
+  }, [baseRecipes, search, sort, order]);
 
   const totalPages = Math.max(
     1,
@@ -112,6 +131,11 @@ const RecipeList = () => {
         <SortDropdown
           value={sort}
           onChange={(value) => updateParams({ sort: value, page: "1" })}
+        />
+
+        <OrderDropdown
+          value={order}
+          onChange={(value) => updateParams({ order: value, page: "1" })}
         />
       </div>
 

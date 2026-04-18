@@ -1,6 +1,7 @@
 import { Link, useParams, useNavigate, useLocation } from "react-router-dom";
 import { useState } from "react";
 import { getRecipeById } from "../utils/recipeData";
+import { loadFavorites, saveFavorites } from "../utils/storage";
 
 const RecipeDetailView = () => {
   const { id } = useParams();
@@ -9,8 +10,7 @@ const RecipeDetailView = () => {
   const recipe = getRecipeById(id);
 
   const [favorites, setFavorites] = useState(() => {
-    const storedFavorites = JSON.parse(localStorage.getItem("favorites")) || [];
-    return storedFavorites;
+    return loadFavorites();
   });
 
   if (!recipe) {
@@ -26,19 +26,22 @@ const RecipeDetailView = () => {
   }
 
   const recipeTitle = recipe.title || recipe.name;
-  const isFavorite = favorites.includes(recipe.id);
+  const isFavorite = favorites.some((favorite) => favorite.id === recipe.id);
 
   const toggleFavorite = () => {
     let updated;
 
     if (isFavorite) {
-      updated = favorites.filter((favId) => favId !== recipe.id);
+      updated = favorites.filter((favorite) => favorite.id !== recipe.id);
     } else {
-      updated = [...favorites, recipe.id];
+      updated = [
+        ...favorites,
+        { id: recipe.id, favoritedAt: new Date().toISOString() },
+      ];
     }
 
     setFavorites(updated);
-    localStorage.setItem("favorites", JSON.stringify(updated));
+    saveFavorites(updated);
   };
 
   return (

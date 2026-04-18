@@ -2,7 +2,7 @@ const SortDropdown = ({ value, onChange }) => {
   return (
     <div>
       <label htmlFor="recipe-sort" className="form-label">
-        Sort Recipes
+        Filter by
       </label>
 
       <select
@@ -11,10 +11,8 @@ const SortDropdown = ({ value, onChange }) => {
         value={value}
         onChange={(e) => onChange(e.target.value)}
       >
-        <option value="">-- Sort recipes --</option>
-        <option value="asc">Title A-Z</option>
-        <option value="desc">Title Z-A</option>
-        <option value="favorites">Favorites</option> {/* ⭐ NEW */}
+        <option value="">All Recipes</option>
+        <option value="favorites">Favorites</option>
       </select>
     </div>
   );
