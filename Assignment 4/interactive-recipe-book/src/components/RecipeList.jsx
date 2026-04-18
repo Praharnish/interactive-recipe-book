@@ -1,47 +1,44 @@
 import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useRouteLoaderData, useSearchParams } from "react-router-dom";
 import RecipeCard from "./RecipeCard";
 import SearchBar from "./SearchBar";
 import SortDropdown from "./SortDropdown";
 import OrderDropdown from "./OrderDropdown";
 import Pagination from "./Pagination";
-import { getAllRecipes } from "../utils/recipeData";
 import { searchRecipes, sortRecipes } from "../utils/recipefilter";
 import { loadFavorites } from "../utils/storage";
 
 const RECIPES_PER_PAGE = 6;
 
-const shuffleRecipes = (recipes) => {
-  const shuffled = [...recipes];
-
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-  }
-
-  return shuffled;
-};
-
 const RecipeList = () => {
-  const allRecipes = getAllRecipes();
+  const loaderData = useRouteLoaderData("root");
+  const allRecipes = useMemo(() => loaderData?.recipes || [], [loaderData]);
   const [searchParams, setSearchParams] = useSearchParams();
+  const [randomizedRecipes, setRandomizedRecipes] = useState([]);
+  const [lastUpdated, setLastUpdated] = useState(new Date());
 
   const search = searchParams.get("search") || "";
   const sort = searchParams.get("sort") || "";
   const order = searchParams.get("order") || "";
   const page = parseInt(searchParams.get("page") || "1", 10);
 
-  const [randomizedRecipes, setRandomizedRecipes] = useState([]);
-  const [lastUpdated, setLastUpdated] = useState(new Date());
-
   useEffect(() => {
-    const refreshRecipes = () => {
-      const latestRecipes = getAllRecipes();
+    const shuffleRecipes = (recipes) => {
+      const shuffled = [...recipes];
 
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+
+      return shuffled;
+    };
+
+    const refreshRecipes = () => {
       if (sort === "") {
-        setRandomizedRecipes(shuffleRecipes(latestRecipes));
+        setRandomizedRecipes(shuffleRecipes(allRecipes));
       } else {
-        setRandomizedRecipes(latestRecipes);
+        setRandomizedRecipes(allRecipes);
       }
 
       setLastUpdated(new Date());
@@ -54,7 +51,7 @@ const RecipeList = () => {
     }, 5 * 1000);
 
     return () => clearInterval(interval);
-  }, [sort]);
+  }, [allRecipes, sort]);
 
   const baseRecipes = !sort ? randomizedRecipes : allRecipes;
 

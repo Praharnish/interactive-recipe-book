@@ -2,10 +2,12 @@
 // Purpose: To create the add recipe form.
 
 import { useState, useEffect } from "react";
+import { useRevalidator } from "react-router-dom";
 import validator from "validator";
 import { saveFormDraft, clearFormDraft, loadFormDraft } from "../utils/storage";
 
 const RecipeForm = () => {
+  const revalidator = useRevalidator();
   const [email, setEmail] = useState("");
   const [title, setTitle] = useState("");
   const [ingredients, setIngredients] = useState("");
@@ -86,6 +88,7 @@ const RecipeForm = () => {
       const storedRecipes = JSON.parse(localStorage.getItem("recipes")) || [];
       storedRecipes.push(newRecipe);
       localStorage.setItem("recipes", JSON.stringify(storedRecipes));
+      revalidator.revalidate();
 
       clearFormDraft();
 

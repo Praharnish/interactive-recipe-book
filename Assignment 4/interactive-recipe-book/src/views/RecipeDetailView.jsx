@@ -1,13 +1,20 @@
-import { Link, useParams, useNavigate, useLocation } from "react-router-dom";
+import {
+  Link,
+  useParams,
+  useNavigate,
+  useLocation,
+  useRouteLoaderData,
+} from "react-router-dom";
 import { useState } from "react";
-import { getRecipeById } from "../utils/recipeData";
 import { loadFavorites, saveFavorites } from "../utils/storage";
 
 const RecipeDetailView = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const recipe = getRecipeById(id);
+  const loaderData = useRouteLoaderData("root");
+  const recipes = loaderData?.recipes || [];
+  const recipe = recipes.find((item) => String(item.id) === String(id));
 
   const [favorites, setFavorites] = useState(() => {
     return loadFavorites();
