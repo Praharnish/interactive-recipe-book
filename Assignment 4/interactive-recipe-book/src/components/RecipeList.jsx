@@ -1,5 +1,10 @@
+﻿/**
+ * File: src/components/RecipeList.jsx
+ * Purpose: Part of the Interactive Recipe Book application.
+ */
+
 import { useEffect, useMemo, useState } from "react";
-import { useRouteLoaderData, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import RecipeCard from "./RecipeCard";
 import SearchBar from "./SearchBar";
 import SortDropdown from "./SortDropdown";
@@ -7,17 +12,14 @@ import OrderDropdown from "./OrderDropdown";
 import CategoryDropdown from "./CategoryDropdown";
 import Pagination from "./Pagination";
 import { searchRecipes, sortRecipes } from "../utils/recipefilter";
-import { loadFavorites } from "../utils/storage";
 
 const RECIPES_PER_PAGE = 6;
 
-const RecipeList = () => {
-  const loaderData = useRouteLoaderData("root");
-  const allRecipes = useMemo(() => loaderData?.recipes || [], [loaderData]);
+const RecipeList = ({ recipes, favorites, onToggleFavorite }) => {
+  const allRecipes = useMemo(() => recipes || [], [recipes]);
   const [searchParams, setSearchParams] = useSearchParams();
   const [randomizedRecipes, setRandomizedRecipes] = useState([]);
   const [lastUpdated, setLastUpdated] = useState(new Date());
-  const [favoritesSnapshot, setFavoritesSnapshot] = useState(() => loadFavorites());
 
   const search = searchParams.get("search") || "";
   const sort = searchParams.get("sort") || "";
@@ -64,22 +66,10 @@ const RecipeList = () => {
     return () => clearInterval(interval);
   }, [allRecipes, sort]);
 
-  useEffect(() => {
-    const syncFavorites = () => {
-      setFavoritesSnapshot(loadFavorites());
-    };
-
-    window.addEventListener("favorites-updated", syncFavorites);
-    window.addEventListener("storage", syncFavorites);
-
-    return () => {
-      window.removeEventListener("favorites-updated", syncFavorites);
-      window.removeEventListener("storage", syncFavorites);
-    };
-  }, []);
-
   const baseRecipes = !sort ? randomizedRecipes : allRecipes;
 
+  // AI-assist note: query-param filter ordering approach was AI-assisted,
+  // then integrated and validated against project behavior.
   const filteredRecipes = useMemo(() => {
     let results = searchRecipes(baseRecipes, search);
 
@@ -89,7 +79,7 @@ const RecipeList = () => {
 
     if (sort === "favorites") {
       const favoritesMap = new Map(
-        favoritesSnapshot.map((favorite) => [String(favorite.id), favorite.favoritedAt])
+        favorites.map((favorite) => [String(favorite.id), favorite.favoritedAt])
       );
 
       results = results.filter((recipe) => favoritesMap.has(String(recipe.id)));
@@ -113,7 +103,7 @@ const RecipeList = () => {
     }
 
     return results;
-  }, [baseRecipes, search, category, sort, order, favoritesSnapshot]);
+  }, [baseRecipes, search, category, sort, order, favorites]);
 
   const totalPages = Math.max(
     1,
@@ -179,7 +169,13 @@ const RecipeList = () => {
           <div className="row g-4">
             {paginatedRecipes.map((recipe) => (
               <div className="col-md-6 col-lg-4" key={recipe.id}>
-                <RecipeCard recipe={recipe} />
+                <RecipeCard
+                  recipe={recipe}
+                  isFavorite={favorites.some(
+                    (favorite) => String(favorite.id) === String(recipe.id)
+                  )}
+                  onToggleFavorite={onToggleFavorite}
+                />
               </div>
             ))}
           </div>

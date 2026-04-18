@@ -1,11 +1,14 @@
+﻿/**
+ * File: src/components/RecipeCard.jsx
+ * Purpose: Part of the Interactive Recipe Book application.
+ */
+
 // Author: Harnish Prajapati, Krish Patel
 // Purpose: Displays recipe card with favorite toggle and navigation to detail page
 
-import { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { loadFavorites, saveFavorites } from "../utils/storage";
 
-const RecipeCard = ({ recipe }) => {
+const RecipeCard = ({ recipe, isFavorite, onToggleFavorite }) => {
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -13,40 +16,10 @@ const RecipeCard = ({ recipe }) => {
   const { id, title, name, instructions, image } = recipe;
   const recipeTitle = title || name;
 
-  const [favorites, setFavorites] = useState(() => {
-    return loadFavorites();
-  });
-
-  useEffect(() => {
-    const syncFavorites = () => {
-      setFavorites(loadFavorites());
-    };
-
-    window.addEventListener("favorites-updated", syncFavorites);
-    window.addEventListener("storage", syncFavorites);
-
-    return () => {
-      window.removeEventListener("favorites-updated", syncFavorites);
-      window.removeEventListener("storage", syncFavorites);
-    };
-  }, []);
-
-  const isFavorite = favorites.some((favorite) => favorite.id === id);
-
   // ⭐ Toggle favorite WITHOUT navigating
   const toggleFavorite = (e) => {
     e.stopPropagation(); // VERY IMPORTANT
-
-    let updated;
-
-    if (isFavorite) {
-      updated = favorites.filter((favorite) => favorite.id !== id);
-    } else {
-      updated = [...favorites, { id, favoritedAt: new Date().toISOString() }];
-    }
-
-    setFavorites(updated);
-    saveFavorites(updated);
+    onToggleFavorite(id);
   };
 
   // 👉 Navigate when card is clicked

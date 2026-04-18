@@ -1,23 +1,13 @@
-import { useEffect, useMemo, useState } from "react";
-import { loadFavorites } from "../utils/storage";
+﻿/**
+ * File: src/components/RecipeStats.jsx
+ * Purpose: Part of the Interactive Recipe Book application.
+ */
 
-const RecipeStats = ({ recipes }) => {
-  const [favorites, setFavorites] = useState(() => loadFavorites());
+import { useMemo } from "react";
 
-  useEffect(() => {
-    const syncFavorites = () => {
-      setFavorites(loadFavorites());
-    };
-
-    window.addEventListener("favorites-updated", syncFavorites);
-    window.addEventListener("storage", syncFavorites);
-
-    return () => {
-      window.removeEventListener("favorites-updated", syncFavorites);
-      window.removeEventListener("storage", syncFavorites);
-    };
-  }, []);
-
+const RecipeStats = ({ recipes, favorites }) => {
+  // AI-assist note: the aggregation pipeline shape was drafted with AI suggestions
+  // and then manually reviewed/adjusted to match assignment requirements.
   const stats = useMemo(() => {
     const labels = recipes
       .map((recipe) => {
@@ -114,3 +104,4 @@ const RecipeStats = ({ recipes }) => {
 };
 
 export default RecipeStats;
+
