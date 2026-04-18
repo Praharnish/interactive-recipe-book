@@ -7,7 +7,13 @@ const Navbar = () => {
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
       <div className="container">
-        <NavLink className="navbar-brand" to="/">
+        <NavLink className="navbar-brand d-inline-flex align-items-center gap-2" to="/">
+          <img
+            src="/recipe-book.ico"
+            alt="Recipe Book Icon"
+            width="28"
+            height="28"
+          />
           Recipe Book
         </NavLink>
 
