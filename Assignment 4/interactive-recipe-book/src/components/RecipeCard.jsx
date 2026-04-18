@@ -1,9 +1,4 @@
-﻿/**
- * File: src/components/RecipeCard.jsx
- * Purpose: Part of the Interactive Recipe Book application.
- */
-
-// Author: Harnish Prajapati, Krish Patel
+﻿// Author: Harnish Prajapati, Krish Patel
 // Purpose: Displays recipe card with favorite toggle and navigation to detail page
 
 import { useNavigate, useLocation } from "react-router-dom";

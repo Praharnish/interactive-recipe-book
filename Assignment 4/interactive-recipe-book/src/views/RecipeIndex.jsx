@@ -1,7 +1,5 @@
-﻿/**
- * File: src/views/RecipeIndex.jsx
- * Purpose: Part of the Interactive Recipe Book application.
- */
+﻿// Author: Harnish Prajapati, Krish Patel
+
 
 import { useMemo, useState } from "react";
 import { useRouteLoaderData } from "react-router-dom";
@@ -53,4 +51,5 @@ const RecipeIndex = () => {
 };
 
 export default RecipeIndex;
+
 

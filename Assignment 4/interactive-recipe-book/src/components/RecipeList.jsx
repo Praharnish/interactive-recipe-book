@@ -1,7 +1,4 @@
-﻿/**
- * File: src/components/RecipeList.jsx
- * Purpose: Part of the Interactive Recipe Book application.
- */
+﻿// Author: Harnish Prajapati, Krish Patel
 
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";

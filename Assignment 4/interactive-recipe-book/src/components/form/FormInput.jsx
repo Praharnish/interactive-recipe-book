@@ -1,3 +1,5 @@
+﻿// Author: Harnish Prajapati, Krish Patel
+
 const FormInput = ({ id, label, ...props }) => {
   return (
     <div className="form-group">

@@ -1,3 +1,6 @@
+﻿// Author: Harnish Prajapati, Krish Patel
+
+
 export const filterRecipes = (recipes) => recipes; // just pass-through
 
 export const sortRecipes = (recipes, order = 'asc') => {
@@ -17,3 +20,4 @@ export const searchRecipes = (recipes, query) => {
     r.ingredients.some(ing => ing.toLowerCase().includes(q))
   );
 };
+

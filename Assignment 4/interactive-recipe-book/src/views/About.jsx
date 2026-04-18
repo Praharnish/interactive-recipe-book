@@ -1,3 +1,7 @@
+﻿// Author: Harnish Prajapati, Krish Patel
+
+
+
 const About = () => {
   return (
     <section>
@@ -12,3 +16,5 @@ const About = () => {
 };
 
 export default About;
+
+

@@ -1,3 +1,6 @@
+﻿// Author: Harnish Prajapati, Krish Patel
+
+
 const SearchBar = ({ value, onChange }) => {
   return (
     <div className="flex-grow-1">
@@ -17,3 +20,4 @@ const SearchBar = ({ value, onChange }) => {
 };
 
 export default SearchBar;
+

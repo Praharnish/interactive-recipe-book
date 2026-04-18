@@ -1,3 +1,6 @@
+﻿// Author: Harnish Prajapati, Krish Patel
+
+
 import recipesData from "../data/recipes.json";
 
 export const getAllRecipes = () => {
@@ -17,3 +20,4 @@ export const getAllRecipes = () => {
 
   return [...normalizedJsonRecipes, ...normalizedLocalRecipes];
 };
+

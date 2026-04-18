@@ -1,13 +1,10 @@
-﻿/**
- * File: src/components/RecipeStats.jsx
- * Purpose: Part of the Interactive Recipe Book application.
- */
+﻿// Author: Harnish Prajapati, Krish Patel
+
 
 import { useMemo } from "react";
 
 const RecipeStats = ({ recipes, favorites }) => {
-  // AI-assist note: the aggregation pipeline shape was drafted with AI suggestions
-  // and then manually reviewed/adjusted to match assignment requirements.
+
   const stats = useMemo(() => {
     const labels = recipes
       .map((recipe) => {

@@ -1,3 +1,6 @@
+﻿// Author: Harnish Prajapati, Krish Patel
+
+
 const CategoryDropdown = ({ categories, value, onChange }) => {
   return (
     <div>
@@ -23,3 +26,5 @@ const CategoryDropdown = ({ categories, value, onChange }) => {
 };
 
 export default CategoryDropdown;
+
+

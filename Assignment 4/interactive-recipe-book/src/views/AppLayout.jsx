@@ -1,3 +1,7 @@
+﻿// Author: Harnish Prajapati, Krish Patel
+
+
+
 import { Outlet } from "react-router-dom";
 import Navbar from "../components/Navbar";
 
@@ -14,3 +18,5 @@ const AppLayout = () => {
 };
 
 export default AppLayout;
+
+

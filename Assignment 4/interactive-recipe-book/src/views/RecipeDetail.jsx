@@ -1,3 +1,6 @@
+﻿// Author: Harnish Prajapati, Krish Patel
+
+
 import {
   Link,
   useParams,
@@ -123,3 +126,5 @@ const RecipeDetail = () => {
 };
 
 export default RecipeDetail;
+
+

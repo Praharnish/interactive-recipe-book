@@ -1,4 +1,4 @@
-// Auther:   Harnish Prajapati, Krish Patel
+﻿// Auther:   Harnish Prajapati, Krish Patel
 // Purpose:  To get access to localstorage and storing the data.
 // Refrunce: Chat-GPT
 
@@ -70,3 +70,5 @@ export const loadFavorites = () => {
     return [];
   }
 };
+
+

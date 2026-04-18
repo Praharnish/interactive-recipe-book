@@ -1,3 +1,6 @@
+﻿// Author: Harnish Prajapati, Krish Patel
+
+
 import { NavLink } from "react-router-dom";
 
 const Navbar = () => {
@@ -51,3 +54,5 @@ const Navbar = () => {
 };
 
 export default Navbar;
+
+
