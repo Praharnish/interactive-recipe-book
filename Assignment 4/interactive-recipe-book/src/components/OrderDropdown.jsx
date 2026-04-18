@@ -4,7 +4,7 @@ const OrderDropdown = ({ value, onChange }) => {
   return (
     <div>
       <label htmlFor="recipe-order" className="form-label">
-        Sort Recipes
+        Arrange
       </label>
 
       <select
@@ -13,7 +13,7 @@ const OrderDropdown = ({ value, onChange }) => {
         value={value}
         onChange={(e) => onChange(e.target.value)}
       >
-        <option value="">No Ordering</option>
+        <option value="">Default</option>
         <option value="asc">Title A-Z</option>
         <option value="desc">Title Z-A</option>
       </select>

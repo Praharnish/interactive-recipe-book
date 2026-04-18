@@ -11,7 +11,7 @@ const SearchBar = ({ value, onChange }) => {
         id="recipe-search"
         type="text"
         className="form-control"
-        placeholder="Search by title or ingredient"
+        placeholder="Search dishes or ingredients"
         value={value}
         onChange={(e) => onChange(e.target.value)}
       />

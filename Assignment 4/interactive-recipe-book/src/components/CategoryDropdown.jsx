@@ -5,7 +5,7 @@ const CategoryDropdown = ({ categories, value, onChange }) => {
   return (
     <div>
       <label htmlFor="recipe-category" className="form-label">
-        Category
+        Menu Category
       </label>
 
       <select

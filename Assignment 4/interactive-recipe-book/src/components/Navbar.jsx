@@ -14,7 +14,7 @@ const Navbar = () => {
             width="28"
             height="28"
           />
-          Recipe Book
+          Interactive Recipe Book
         </NavLink>
 
         <div className="navbar-nav ms-auto">
