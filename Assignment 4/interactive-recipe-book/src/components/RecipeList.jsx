@@ -17,6 +17,7 @@ const RecipeList = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [randomizedRecipes, setRandomizedRecipes] = useState([]);
   const [lastUpdated, setLastUpdated] = useState(new Date());
+  const [favoritesSnapshot, setFavoritesSnapshot] = useState(() => loadFavorites());
 
   const search = searchParams.get("search") || "";
   const sort = searchParams.get("sort") || "";
@@ -63,6 +64,20 @@ const RecipeList = () => {
     return () => clearInterval(interval);
   }, [allRecipes, sort]);
 
+  useEffect(() => {
+    const syncFavorites = () => {
+      setFavoritesSnapshot(loadFavorites());
+    };
+
+    window.addEventListener("favorites-updated", syncFavorites);
+    window.addEventListener("storage", syncFavorites);
+
+    return () => {
+      window.removeEventListener("favorites-updated", syncFavorites);
+      window.removeEventListener("storage", syncFavorites);
+    };
+  }, []);
+
   const baseRecipes = !sort ? randomizedRecipes : allRecipes;
 
   const filteredRecipes = useMemo(() => {
@@ -73,9 +88,8 @@ const RecipeList = () => {
     }
 
     if (sort === "favorites") {
-      const favorites = loadFavorites();
       const favoritesMap = new Map(
-        favorites.map((favorite) => [String(favorite.id), favorite.favoritedAt])
+        favoritesSnapshot.map((favorite) => [String(favorite.id), favorite.favoritedAt])
       );
 
       results = results.filter((recipe) => favoritesMap.has(String(recipe.id)));
@@ -99,7 +113,7 @@ const RecipeList = () => {
     }
 
     return results;
-  }, [baseRecipes, search, category, sort, order]);
+  }, [baseRecipes, search, category, sort, order, favoritesSnapshot]);
 
   const totalPages = Math.max(
     1,

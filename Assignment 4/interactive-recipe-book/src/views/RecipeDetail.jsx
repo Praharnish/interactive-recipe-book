@@ -5,7 +5,7 @@ import {
   useLocation,
   useRouteLoaderData,
 } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { loadFavorites, saveFavorites } from "../utils/storage";
 
 const RecipeDetail = () => {
@@ -19,6 +19,20 @@ const RecipeDetail = () => {
   const [favorites, setFavorites] = useState(() => {
     return loadFavorites();
   });
+
+  useEffect(() => {
+    const syncFavorites = () => {
+      setFavorites(loadFavorites());
+    };
+
+    window.addEventListener("favorites-updated", syncFavorites);
+    window.addEventListener("storage", syncFavorites);
+
+    return () => {
+      window.removeEventListener("favorites-updated", syncFavorites);
+      window.removeEventListener("storage", syncFavorites);
+    };
+  }, []);
 
   if (!recipe) {
     return (
