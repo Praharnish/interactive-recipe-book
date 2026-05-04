@@ -3,6 +3,7 @@
 > **Authors:** Harnish Prajapati, Krish Patel
 > **Stack:** React 19 · Vite · Bootstrap 5 · React Router DOM v7 · LocalStorage
 > **Structure:** Four iterative assignments, each building on the previous
+> **Live Demo:** [interactive-recipe-book-sigma.vercel.app](https://interactive-recipe-book-sigma.vercel.app/)
 
 ---
 
@@ -655,6 +656,16 @@ This project uses **local component state only** (no Redux, Context, or Zustand)
 ---
 
 ## 11. Getting Started
+
+### Live Demo
+
+The latest version (Assignment 4) is deployed on Vercel:
+
+**[https://interactive-recipe-book-sigma.vercel.app/](https://interactive-recipe-book-sigma.vercel.app/)**
+
+No setup required — visit the link to use the app directly in your browser.
+
+---
 
 ### Prerequisites
 - Node.js 18+
